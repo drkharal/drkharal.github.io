@@ -4,6 +4,13 @@
    ========================================================================== */
 
 (function () {
+  const themeParam = new URLSearchParams(window.location.search).get("theme");
+  if (themeParam === "dark") {
+    document.documentElement.removeAttribute("data-theme");
+  } else if (themeParam === "light") {
+    document.documentElement.setAttribute("data-theme", "light");
+  }
+
   const pubList = document.getElementById("pubList");
   const pubFilters = document.getElementById("pubFilters");
   const pubSearch = document.getElementById("pubSearch");
@@ -265,6 +272,13 @@
       const pct = maxScroll > 0 ? (doc.scrollTop / maxScroll) * 100 : 0;
       scrollSpectrum.style.width = `${pct.toFixed(1)}%`;
     }, { passive: true });
+  }
+
+  // Register PWA Service Worker (enables install & offline /offline.html eye test)
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
   }
 
   loadFeed();

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline Interactive Eye Vision Test — Anish Kharal, B. Optom., Ph.D.</title>
+  <meta name="description" content="Interactive offline eye vision self-screening tools: Tumbling-E acuity test, Amsler macular grid, and 3-plate color vision quiz." />
+  <meta name="theme-color" content="#003893" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="stylesheet" href="/styles.css?v=20261204d" />
+  <style>
+    .offline-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid rgba(220, 20, 60, 0.35);
+      background: rgba(220, 20, 60, 0.1);
+      color: #DC143C;
+      margin-bottom: 0.9rem;
+    }
+    .offline-banner.is-online {
+      border-color: rgba(0, 56, 147, 0.3);
+      background: rgba(0, 56, 147, 0.08);
+      color: #003893;
+    }
+    .test-stage-box {
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      padding: 1.5rem;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      text-align: center;
+    }
+    .tumbling-e-stage {
+      min-height: 165px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tumbling-e {
+      font-family: var(--font-mono);
+      font-weight: 900;
+      line-height: 1;
+      color: #0B152C;
+      user-select: none;
+      transition: transform 0.18s ease, font-size 0.2s ease;
+    }
+    .dir-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 56px);
+      gap: 0.45rem;
+      justify-content: center;
+    }
+    .dir-btn {
+      height: 44px;
+      border-radius: 0.65rem;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dir-btn:hover {
+      border-color: #DC143C;
+      color: #DC143C;
+    }
+    .amsler-grid {
+      display: grid;
+      grid-template-columns: repeat(15, 16px);
+      grid-template-rows: repeat(15, 16px);
+      border: 2px solid #0B152C;
+      background: #FFFFFF;
+      position: relative;
+      user-select: none;
+    }
+    .amsler-cell {
+      border-right: 1px solid rgba(11, 21, 44, 0.32);
+      border-bottom: 1px solid rgba(11, 21, 44, 0.32);
+      cursor: pointer;
+    }
+    .amsler-cell.marked {
+      background: rgba(220, 20, 60, 0.42);
+    }
+    .amsler-dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #DC143C;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .quiz-choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+    .quiz-btn {
+      padding: 0.7rem 0.9rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .quiz-btn:hover {
+      border-color: #DC143C;
+    }
+    .disclaimer-box {
+      margin-top: 1.5rem;
+      padding: 1rem 1.25rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-spectrum" id="scrollSpectrum" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="Anish Kharal Home">
+        <span class="brand-eye" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38">
+            <defs>
+              <linearGradient id="irisGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#DC143C" />
+                <stop offset="50%" stop-color="#FFFFFF" />
+                <stop offset="100%" stop-color="#003893" />
+              </linearGradient>
+            </defs>
+            <path d="M4 20C8.5 11.5 14 8 20 8C26 8 31.5 11.5 36 20C31.5 28.5 26 32 20 32C14 32 8.5 28.5 4 20Z" fill="none" stroke="url(#irisGrad)" stroke-width="2.4" />
+            <circle cx="20" cy="20" r="7.2" fill="url(#irisGrad)" opacity="0.92" />
+            <circle cx="20" cy="20" r="3.2" fill="#01091C" />
+            <circle cx="22.2" cy="17.8" r="1.2" fill="#FFFFFF" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Anish Kharal <span class="cred-inline">B. Optom., Ph.D.</span></strong>
+          <small>Offline Interactive Eye Vision Test</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="/">Home</a>
+        <a href="/publications.html">All Publications</a>
+        <a href="/offline.html" aria-current="page">Vision Test</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/" class="btn btn-outline">← Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="hero-aurora" aria-hidden="true"></div>
+      <div class="container">
+        <div class="offline-banner" id="netStatusBadge">Offline Mode • Interactive Eye Test Ready</div>
+        <h1 class="section-title">Interactive Eye Vision Test</h1>
+        <p class="section-lead">
+          Works 100% offline as part of the Dr. Kharal PWA. Test visual acuity with a rotatable Tumbling-E chart, inspect central macular geometry on an Amsler grid, or try a 3-plate color vision quiz.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-block" style="padding-top: 1.5rem;">
+      <div class="container">
+        <div class="lab-shell">
+          <div class="lab-tabs" role="tablist" aria-label="Offline Vision Tests">
+            <button type="button" class="lab-tab active" data-vtab="tumbling" role="tab" aria-selected="true">
+              1. Tumbling-E Acuity Test
+            </button>
+            <button type="button" class="lab-tab" data-vtab="amsler" role="tab" aria-selected="false">
+              2. Amsler Macular Grid
+            </button>
+            <button type="button" class="lab-tab" data-vtab="colorquiz" role="tab" aria-selected="false">
+              3. Color Plate Mini-Quiz
+            </button>
+          </div>
+
+          <!-- TEST 1: TUMBLING-E ACUITY -->
+          <div class="lab-panel active" id="vpanel-tumbling">
+            <div class="lab-controls">
+              <p class="lab-desc">
+                Hold your screen at arm’s length (cover one eye at a time) and click the direction the <strong>E</strong> points—or use your keyboard <strong>Arrow Keys</strong>.
+              </p>
+              <div class="pupil-metrics-row">
+                <div class="p-metric">
+                  <span>Current Line</span>
+                  <strong id="eLineLabel">20 / 200</strong>
+                </div>
+                <div class="p-metric">
+                  <span>Score</span>
+                  <strong id="eScoreLabel">0 / 7</strong>
+                </div>
+              </div>
+              <div class="dir-pad" aria-label="Direction Controls">
+                <span></span>
+                <button type="button" class="dir-btn" data-dir="up" aria-label="Up">↑</button>
+                <span></span>
+                <button type="button" class="dir-btn" data-dir="left" aria-label="Left">←</button>
+                <button type="button" class="dir-btn" data-dir="down" aria-label="Down">↓</button>
+                <button type="button" class="dir-btn" data-dir="right" aria-label="Right">→</button>
+              </div>
+              <div id="eFeedback" class="lab-desc" style="font-weight:600; color: var(--crimson);"></div>
+              <div>
+                <button type="button" class="btn-mini" id="resetEBtn">Restart Acuity Test</button>
+              </div>
+            </div>
+
+            <div class="test-stage-box">
+              <div class="tumbling-e-stage">
+                <div class="tumbling-e" id="tumblingE" aria-live="polite">E</div>
+              </div>
+              <span class="sim-note" id="eProgressNote">Level 1 of 7 — select which direction the E opens</span>
+            </div>
+          </div>
+
+          <!-- TEST 2: AMSLER GRID -->
+          <div class="lab-panel" id="vpanel-amsler">
+            <div class="lab-controls">
+              <p class="lab-desc">
+                Cover one eye and focus steadily on the <strong>crimson center dot</strong> at comfortable reading distance (~35 cm). All grid lines should appear straight, parallel, and evenly spaced.
+              </p>
+              <p class="lab-desc">
+                Tap any square if you notice waviness, blurring, or a missing patch to mark it for reference.
+              </p>
+              <div class="pupil-metrics-row">
+                <div class="p-metric">
+                  <span>Marked Squares</span>
+                  <strong id="amslerCount">0</strong>
+                </div>
+                <div class="p-metric">
+                  <span>Fixation</span>
+                  <strong>Center Dot</strong>
+                </div>
+              </div>
+              <div>
+                <button type="button" class="btn-mini" id="clearAmslerBtn">Clear Marked Squares</button>
+              </div>
+            </div>
+
+            <div class="test-stage-box">
+              <div class="amsler-grid" id="amslerGrid" role="grid" aria-label="Interactive Amsler Grid">
+                <div class="amsler-dot" aria-hidden="true"></div>
+              </div>
+              <span class="sim-note">Test right eye and left eye separately while wearing your usual reading glasses.</span>
+            </div>
+          </div>
+
+          <!-- TEST 3: COLOR PLATE MINI-QUIZ -->
+          <div class="lab-panel" id="vpanel-colorquiz">
+            <div class="lab-controls">
+              <p class="lab-desc">
+                Identify the hidden number inside each procedurally generated Ishihara-style dot plate (works completely offline).
+              </p>
+              <div class="pupil-metrics-row">
+                <div class="p-metric">
+                  <span>Plate</span>
+                  <strong id="quizPlateNum">1 / 3</strong>
+                </div>
+                <div class="p-metric">
+                  <span>Correct</span>
+                  <strong id="quizScore">0 / 3</strong>
+                </div>
+              </div>
+              <div class="quiz-choices" id="quizChoices"></div>
+              <div id="quizFeedback" class="lab-desc" style="font-weight:600; color: var(--crimson);"></div>
+              <div>
+                <button type="button" class="btn-mini" id="resetQuizBtn">Restart Color Quiz</button>
+              </div>
+            </div>
+
+            <div class="lab-stage color-stage">
+              <div class="ishihara-wrap">
+                <canvas id="offlinePlateCanvas" width="260" height="260" aria-label="Offline color vision test plate"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="disclaimer-box">
+          <strong>Clinical Note:</strong> These offline vision tools are interactive educational demonstrations only and are <em>not</em> calibrated for screen size, ambient illumination, or viewing distance. They do not replace a comprehensive eye examination by a licensed optometrist or ophthalmologist.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Anish Kharal, B. Optom., Ph.D.</strong> — Offline Vision Test PWA</div>
+      <div class="footer-note">
+        <a href="/">Home</a> • <a href="/publications.html">All Publications</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Online / Offline Status Indicator
+      const badge = document.getElementById("netStatusBadge");
+      function updateNetStatus() {
+        if (navigator.onLine) {
+          badge.textContent = "Online • Cached & Ready for Offline Use";
+          badge.classList.add("is-online");
+        } else {
+          badge.textContent = "You’re Offline • Interactive Eye Test Active";
+          badge.classList.remove("is-online");
+        }
+      }
+      updateNetStatus();
+      window.addEventListener("online", updateNetStatus);
+      window.addEventListener("offline", updateNetStatus);
+
+      // Register Service Worker if opened directly
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      }
+
+      // Tabs
+      document.querySelectorAll("[data-vtab]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const id = tab.dataset.vtab;
+          document.querySelectorAll("[data-vtab]").forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle("active", active);
+            t.setAttribute("aria-selected", String(active));
+          });
+          document.querySelectorAll(".lab-panel").forEach((p) => {
+            p.classList.toggle("active", p.id === `vpanel-${id}`);
+          });
+          if (id === "colorquiz") renderQuizPlate();
+        });
+      });
+
+      // 1. Tumbling-E Acuity Test
+      const levels = [
+        { label: "20 / 200", px: 96 },
+        { label: "20 / 100", px: 72 },
+        { label: "20 / 70", px: 54 },
+        { label: "20 / 50", px: 40 },
+        { label: "20 / 30", px: 28 },
+        { label: "20 / 20", px: 20 },
+        { label: "20 / 15", px: 14 }
+      ];
+      const dirs = [
+        { name: "right", deg: 0 },
+        { name: "down", deg: 90 },
+        { name: "left", deg: 180 },
+        { name: "up", deg: 270 }
+      ];
+      let eIndex = 0;
+      let eScore = 0;
+      let currentDir = dirs[0];
+      let eDone = false;
+
+      const tumblingE = document.getElementById("tumblingE");
+      const eLineLabel = document.getElementById("eLineLabel");
+      const eScoreLabel = document.getElementById("eScoreLabel");
+      const eFeedback = document.getElementById("eFeedback");
+      const eProgressNote = document.getElementById("eProgressNote");
+
+      function renderE() {
+        const lvl = levels[eIndex];
+        currentDir = dirs[Math.floor(Math.random() * dirs.length)];
+        tumblingE.style.fontSize = lvl.px + "px";
+        tumblingE.style.transform = `rotate(${currentDir.deg}deg)`;
+        eLineLabel.textContent = lvl.label;
+        eScoreLabel.textContent = `${eScore} / ${levels.length}`;
+        eProgressNote.textContent = `Level ${eIndex + 1} of ${levels.length} — select which direction the E opens`;
+      }
+
+      function answerE(dir) {
+        if (eDone) return;
+        const ok = dir === currentDir.name;
+        if (ok) {
+          eScore += 1;
+          eFeedback.textContent = `Correct on ${levels[eIndex].label}!`;
+        } else {
+          eFeedback.textContent = `Missed ${levels[eIndex].label} (it pointed ${currentDir.name}).`;
+        }
+        if (eIndex + 1 < levels.length) {
+          eIndex += 1;
+          renderE();
+        } else {
+          eDone = true;
+          eScoreLabel.textContent = `${eScore} / ${levels.length}`;
+          eProgressNote.textContent = `Finished! You identified ${eScore} of ${levels.length} lines.`;
+        }
+      }
+
+      document.querySelectorAll(".dir-btn").forEach((btn) => {
+        btn.addEventListener("click", () => answerE(btn.dataset.dir));
+      });
+      document.addEventListener("keydown", (ev) => {
+        if (!document.getElementById("vpanel-tumbling").classList.contains("active")) return;
+        const map = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
+        if (map[ev.key]) {
+          ev.preventDefault();
+          answerE(map[ev.key]);
+        }
+      });
+      document.getElementById("resetEBtn").addEventListener("click", () => {
+        eIndex = 0;
+        eScore = 0;
+        eDone = false;
+        eFeedback.textContent = "";
+        renderE();
+      });
+      renderE();
+
+      // 2. Interactive Amsler Grid
+      const grid = document.getElementById("amslerGrid");
+      const amslerCount = document.getElementById("amslerCount");
+      for (let i = 0; i < 225; i++) {
+        const cell = document.createElement("div");
+        cell.className = "amsler-cell";
+        cell.addEventListener("click", () => {
+          cell.classList.toggle("marked");
+          amslerCount.textContent = String(grid.querySelectorAll(".amsler-cell.marked").length);
+        });
+        grid.appendChild(cell);
+      }
+      document.getElementById("clearAmslerBtn").addEventListener("click", () => {
+        grid.querySelectorAll(".amsler-cell.marked").forEach((c) => c.classList.remove("marked"));
+        amslerCount.textContent = "0";
+      });
+
+      // 3. Offline 3-Plate Ishihara Color Quiz
+      const plates = [
+        { answer: "12", choices: ["12", "17", "42", "Not sure"], bg: ["#06b6d4", "#0284c7", "#38bdf8"], fg: ["#f97316", "#ef4444", "#f59e0b"], seed: 1201 },
+        { answer: "42", choices: ["24", "42", "47", "Not sure"], bg: ["#10b981", "#34d399", "#84cc16"], fg: ["#f43f5e", "#ef4444", "#f97316"], seed: 4219 },
+        { answer: "74", choices: ["21", "71", "74", "Not sure"], bg: ["#65a30d", "#84cc16", "#22c55e"], fg: ["#ea580c", "#dc2626", "#f59e0b"], seed: 7403 }
+      ];
+      let qIdx = 0;
+      let qScore = 0;
+      let qDone = false;
+
+      const quizCanvas = document.getElementById("offlinePlateCanvas");
+      const quizChoices = document.getElementById("quizChoices");
+      const quizPlateNum = document.getElementById("quizPlateNum");
+      const quizScore = document.getElementById("quizScore");
+      const quizFeedback = document.getElementById("quizFeedback");
+
+      function drawPlate(p) {
+        const ctx = quizCanvas.getContext("2d");
+        const size = quizCanvas.width;
+        const cx = size / 2;
+        const cy = size / 2;
+        const plateR = size / 2 - 6;
+
+        const mask = document.createElement("canvas");
+        mask.width = size;
+        mask.height = size;
+        const mctx = mask.getContext("2d");
+        mctx.fillStyle = "#000000";
+        mctx.fillRect(0, 0, size, size);
+        mctx.fillStyle = "#ffffff";
+        mctx.font = "900 116px sans-serif";
+        mctx.textAlign = "center";
+        mctx.textBaseline = "middle";
+        mctx.fillText(p.answer, cx, cy + 4);
+        const data = mctx.getImageData(0, 0, size, size).data;
+
+        ctx.clearRect(0, 0, size, size);
+        let seed = p.seed;
+        function rand() {
+          seed = (seed * 16807) % 2147483647;
+          return (seed - 1) / 2147483646;
+        }
+        const placed = [];
+        for (let i = 0; i < 2300; i++) {
+          const ang = rand() * Math.PI * 2;
+          const dist = Math.sqrt(rand()) * (plateR - 10);
+          const x = cx + Math.cos(ang) * dist;
+          const y = cy + Math.sin(ang) * dist;
+          const r = 3.3 + rand() * 4.8;
+          let hit = false;
+          for (let j = 0; j < placed.length; j++) {
+            const dx = x - placed[j].x;
+            const dy = y - placed[j].y;
+            if (dx * dx + dy * dy < (r + placed[j].r + 1.4) ** 2) { hit = true; break; }
+          }
+          if (hit) continue;
+          placed.push({ x, y, r });
+          const px = Math.min(size - 1, Math.max(0, Math.round(x)));
+          const py = Math.min(size - 1, Math.max(0, Math.round(y)));
+          const inside = data[(py * size + px) * 4] > 128;
+          const pal = inside ? p.fg : p.bg;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = pal[Math.floor(rand() * pal.length)];
+          ctx.fill();
+        }
+      }
+
+      function renderQuizPlate() {
+        const p = plates[qIdx];
+        drawPlate(p);
+        quizPlateNum.textContent = `${qIdx + 1} / ${plates.length}`;
+        quizScore.textContent = `${qScore} / ${plates.length}`;
+        quizChoices.innerHTML = "";
+        p.choices.forEach((choice) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-btn";
+          btn.textContent = choice;
+          btn.addEventListener("click", () => {
+            if (qDone) return;
+            if (choice === p.answer) {
+              qScore += 1;
+              quizFeedback.textContent = `Correct — plate ${qIdx + 1} is ${p.answer}.`;
+            } else {
+              quizFeedback.textContent = `Plate ${qIdx + 1} shows ${p.answer}.`;
+            }
+            if (qIdx + 1 < plates.length) {
+              qIdx += 1;
+              renderQuizPlate();
+            } else {
+              qDone = true;
+              quizScore.textContent = `${qScore} / ${plates.length}`;
+              quizFeedback.textContent += ` Final score: ${qScore}/${plates.length}.`;
+            }
+          });
+          quizChoices.appendChild(btn);
+        });
+      }
+
+      document.getElementById("resetQuizBtn").addEventListener("click", () => {
+        qIdx = 0;
+        qScore = 0;
+        qDone = false;
+        quizFeedback.textContent = "";
+        renderQuizPlate();
+      });
+      renderQuizPlate();
+    })();
+  </script>
+</body>
+</html>
