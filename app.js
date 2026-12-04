@@ -465,6 +465,13 @@
       document.querySelectorAll(".lab-panel").forEach((panel) => {
         panel.classList.toggle("active", panel.id === `lab-${target}`);
       });
+      if (target === "color") {
+        drawIshiharaPlate(activeConeMode);
+      } else if (target === "onh") {
+        updateOnhLab();
+      } else if (target === "pupil") {
+        updatePupilOpticsLab();
+      }
     });
   });
 
@@ -605,11 +612,56 @@
     updateOnhLab();
   });
 
-  // Lab 2: Procedural Ishihara-Inspired Plate ("42") + Cone Filters
+  // Lab 2: Procedural Ishihara-Inspired Plate ("42") + Direct JS Cone Matrix Simulation
   const ishiharaCanvas = document.getElementById("ishiharaCanvas");
   const ishiharaTarget = document.getElementById("ishiharaTarget");
+  const spectrumBar = document.querySelector(".spectrum-gradient");
+  let activeConeMode = "normal";
 
-  function drawIshiharaPlate() {
+  const coneMatrices = {
+    normal: [
+      [1, 0, 0],
+      [0, 1, 0],
+      [0, 0, 1]
+    ],
+    protanopia: [
+      [0.567, 0.433, 0],
+      [0.558, 0.442, 0],
+      [0, 0.242, 0.758]
+    ],
+    deuteranopia: [
+      [0.625, 0.375, 0],
+      [0.700, 0.300, 0],
+      [0, 0.300, 0.700]
+    ],
+    tritanopia: [
+      [0.950, 0.050, 0],
+      [0, 0.433, 0.567],
+      [0, 0.475, 0.525]
+    ]
+  };
+
+  function applyConeMatrix(hex, mode) {
+    const m = coneMatrices[mode] || coneMatrices.normal;
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    const nr = Math.min(255, Math.max(0, Math.round(m[0][0] * r + m[0][1] * g + m[0][2] * b)));
+    const ng = Math.min(255, Math.max(0, Math.round(m[1][0] * r + m[1][1] * g + m[1][2] * b)));
+    const nb = Math.min(255, Math.max(0, Math.round(m[2][0] * r + m[2][1] * g + m[2][2] * b)));
+    return `rgb(${nr}, ${ng}, ${nb})`;
+  }
+
+  function updateSpectrumBar(mode) {
+    if (!spectrumBar) return;
+    const stops = ["#6d28d9", "#2563eb", "#06b6d4", "#10b981", "#eab308", "#f97316", "#ef4444"]
+      .map((hex) => applyConeMatrix(hex, mode));
+    spectrumBar.style.background = `linear-gradient(90deg, ${stops.join(", ")})`;
+  }
+
+  function drawIshiharaPlate(mode) {
+    if (!ishiharaCanvas) return;
+    const coneMode = mode || activeConeMode || "normal";
     const ctx = ishiharaCanvas.getContext("2d");
     const size = ishiharaCanvas.width;
     const cx = size / 2;
@@ -665,18 +717,22 @@
       const insideDigit = maskData[(py * size + px) * 4] > 128;
 
       const palette = insideDigit ? fgPalette : bgPalette;
+      const rawHex = palette[Math.floor(rand() * palette.length)];
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fillStyle = palette[Math.floor(rand() * palette.length)];
+      ctx.fillStyle = applyConeMatrix(rawHex, coneMode);
       ctx.fill();
     }
+
+    if (ishiharaTarget) ishiharaTarget.style.filter = "none";
+    updateSpectrumBar(coneMode);
   }
 
   document.querySelectorAll(".cone-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".cone-btn").forEach((b) => b.classList.toggle("active", b === btn));
-      const cone = btn.dataset.cone;
-      ishiharaTarget.style.filter = cone === "normal" ? "none" : `url(#filter-${cone})`;
+      activeConeMode = btn.dataset.cone || "normal";
+      drawIshiharaPlate(activeConeMode);
     });
   });
 
@@ -767,8 +823,13 @@
   sphereSlider.addEventListener("input", updatePupilOpticsLab);
 
   // Initialize Interactive Eye Visualizers & Labs
-  drawEyeVisualizer();
-  updateOnhLab();
-  drawIshiharaPlate();
-  updatePupilOpticsLab();
+  function initAllVisualizers() {
+    drawEyeVisualizer();
+    updateOnhLab();
+    drawIshiharaPlate(activeConeMode);
+    updatePupilOpticsLab();
+  }
+
+  initAllVisualizers();
+  window.addEventListener("load", initAllVisualizers);
 })();
