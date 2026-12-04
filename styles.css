@@ -1,27 +1,34 @@
 /* ==========================================================================
-   Chromatic Refraction Design System — Anish Kharal Optometry Research
+   Nepal Flag Design System — Anish Kharal Optometry Research
+   Crimson (#DC143C) • Nepal Blue (#003893) • White, with Dhaka-weave textures
    ========================================================================== */
 
 :root {
-  /* Exam Dark Room Canvas */
-  --bg: #080d18;
-  --bg-tinted: #0e1628;
-  --surface: rgba(17, 26, 46, 0.86);
-  --surface-solid: #111a2e;
-  --text: #f3f4f6;
-  --text-muted: #9ca3af;
-  --border: rgba(255, 255, 255, 0.11);
+  /* Nepal-blue night canvas */
+  --bg: #020C22;
+  --bg-tinted: #061A3D;
+  --surface: rgba(8, 30, 72, 0.86);
+  --surface-solid: #0A2250;
+  --text: #F7F5F0;
+  --text-muted: #AEB9D0;
+  --border: rgba(255, 255, 255, 0.12);
   --shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
 
-  /* Luminous Spectral Accents */
-  --cyan: #22d3ee;
-  --amber: #fbbf24;
-  --coral: #fb7185;
-  --violet: #a78bfa;
-  --emerald: #34d399;
+  /* Flag accents (tuned for contrast on dark blue) */
+  --crimson: #DC143C;
+  --nepal-blue: #003893;
+  --cyan: #8FB0FF;     /* light Nepal blue */
+  --amber: #6F95EA;    /* mid Nepal blue */
+  --coral: #FF4A68;    /* bright crimson */
+  --violet: #F4EFE6;   /* flag white (ivory) */
+  --emerald: #FFFFFF;  /* pure white */
 
-  /* Vibrant Spectrum Primaries */
-  --prism-grad: linear-gradient(95deg, #06b6d4 0%, #7c3aed 38%, #f43f5e 72%, #f59e0b 100%);
+  --prism-grad: linear-gradient(95deg, #DC143C 0%, #B01030 38%, #1F4FB5 70%, #003893 100%);
+  --flag-text-grad: linear-gradient(95deg, #FF4A68 0%, #FFFFFF 50%, #8FB0FF 100%);
+
+  /* Dhaka-weave motif: diamonds, zigzag borders & pip dots */
+  --dhaka-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke-width='1.2'%3E%3Cpath d='M24 6L42 24L24 42L6 24Z' stroke='%23DC143C' stroke-opacity='0.28'/%3E%3Cpath d='M24 15L33 24L24 33L15 24Z' stroke='%23FFFFFF' stroke-opacity='0.12'/%3E%3Cpath d='M0 0L6 6L12 0L18 6L24 0L30 6L36 0L42 6L48 0' stroke='%238FB0FF' stroke-opacity='0.2'/%3E%3Cpath d='M0 48L6 42L12 48L18 42L24 48L30 42L36 48L42 42L48 48' stroke='%238FB0FF' stroke-opacity='0.2'/%3E%3C/g%3E%3Crect x='21.5' y='21.5' width='5' height='5' transform='rotate(45 24 24)' fill='%23DC143C' fill-opacity='0.38'/%3E%3Ccircle cx='0' cy='24' r='1.5' fill='%23FFFFFF' fill-opacity='0.2'/%3E%3Ccircle cx='48' cy='24' r='1.5' fill='%23FFFFFF' fill-opacity='0.2'/%3E%3C/svg%3E");
+  --dhaka-band: repeating-linear-gradient(90deg, #DC143C 0 14px, #FFFFFF 14px 16px, #003893 16px 30px, #FFFFFF 30px 32px);
   --font-serif: Georgia, "Times New Roman", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -187,7 +194,7 @@ body {
 .btn-prism {
   background: var(--prism-grad);
   color: #ffffff;
-  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.22);
+  box-shadow: 0 6px 20px rgba(244, 239, 230, 0.22);
 }
 
 .btn-full {
@@ -209,10 +216,10 @@ body {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 12% 18%, rgba(6, 182, 212, 0.14), transparent 42%),
-    radial-gradient(circle at 86% 24%, rgba(124, 58, 237, 0.14), transparent 44%),
-    radial-gradient(circle at 64% 84%, rgba(244, 63, 94, 0.11), transparent 40%),
-    radial-gradient(circle at 24% 82%, rgba(245, 158, 11, 0.1), transparent 38%);
+    radial-gradient(circle at 12% 18%, rgba(143, 176, 255, 0.14), transparent 42%),
+    radial-gradient(circle at 86% 24%, rgba(244, 239, 230, 0.14), transparent 44%),
+    radial-gradient(circle at 64% 84%, rgba(220, 20, 60, 0.11), transparent 40%),
+    radial-gradient(circle at 24% 82%, rgba(111, 149, 234, 0.1), transparent 38%);
 }
 
 .hero-grid {
@@ -254,7 +261,7 @@ body {
 }
 
 .spectral-text {
-  background: var(--prism-grad);
+  background: var(--flag-text-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -336,7 +343,7 @@ body {
   border-radius: 1rem;
   overflow: hidden;
   border: 1px solid var(--border);
-  background: #0b101b;
+  background: #01091C;
 }
 
 #eyeCanvas {
@@ -458,7 +465,7 @@ body {
 }
 
 .aud-btn.active {
-  background: var(--violet);
+  background: var(--crimson);
   color: #ffffff;
 }
 
@@ -619,7 +626,7 @@ body {
 
 input[type="range"] {
   width: 100%;
-  accent-color: #06b6d4;
+  accent-color: #8FB0FF;
   cursor: pointer;
 }
 
@@ -679,7 +686,7 @@ input[type="range"] {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: rgba(245, 158, 11, 0.08);
+  background: rgba(111, 149, 234, 0.08);
   transition: background 0.15s;
 }
 
@@ -703,11 +710,11 @@ input[type="range"] {
 }
 
 .snellen-row.row-1 { font-size: 2.4rem; letter-spacing: 0.35em; color: #111827; }
-.snellen-row.row-2 { font-size: 1.75rem; letter-spacing: 0.35em; color: #0891b2; }
-.snellen-row.row-3 { font-size: 1.35rem; letter-spacing: 0.35em; color: #6d28d9; }
-.snellen-row.row-4 { font-size: 1.05rem; letter-spacing: 0.35em; color: #be123c; }
-.snellen-row.row-5 { font-size: 0.85rem; letter-spacing: 0.35em; color: #b45309; }
-.snellen-row.row-6 { font-size: 0.75rem; letter-spacing: 0.32em; color: #047857; }
+.snellen-row.row-2 { font-size: 1.75rem; letter-spacing: 0.35em; color: #5B8DEF; }
+.snellen-row.row-3 { font-size: 1.35rem; letter-spacing: 0.35em; color: #E8E2D6; }
+.snellen-row.row-4 { font-size: 1.05rem; letter-spacing: 0.35em; color: #B01030; }
+.snellen-row.row-5 { font-size: 0.85rem; letter-spacing: 0.35em; color: #5B8DEF; }
+.snellen-row.row-6 { font-size: 0.75rem; letter-spacing: 0.32em; color: #E8EEF9; }
 
 /* Color Lab */
 .lab-desc {
@@ -811,7 +818,7 @@ input[type="range"] {
 
 .pupil-stage {
   transition: background-color 0.25s ease;
-  background: #1e293b;
+  background: #0B2150;
 }
 
 .pupil-svg {
@@ -827,7 +834,7 @@ input[type="range"] {
 }
 
 .onh-stage {
-  background: #080d18;
+  background: #020C22;
   padding: 1rem;
 }
 
@@ -843,7 +850,7 @@ input[type="range"] {
   flex-direction: column;
   gap: 1rem;
   transition: background-color 0.25s ease;
-  background: #1e293b;
+  background: #0B2150;
 }
 
 .mini-snellen {
@@ -1090,7 +1097,7 @@ input[type="range"] {
   padding: 2rem;
   border-radius: 1.5rem;
   background:
-    linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(124, 58, 237, 0.08), rgba(244, 63, 94, 0.08)),
+    linear-gradient(135deg, rgba(143, 176, 255, 0.08), rgba(244, 239, 230, 0.08), rgba(220, 20, 60, 0.08)),
     var(--surface-solid);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
@@ -1221,7 +1228,7 @@ input[type="range"] {
 
 .fact-ribbon {
   border-top: 1px solid var(--border);
-  background: linear-gradient(90deg, rgba(6, 182, 212, 0.08), rgba(124, 58, 237, 0.08), rgba(244, 63, 94, 0.08), rgba(245, 158, 11, 0.08));
+  background: linear-gradient(90deg, rgba(143, 176, 255, 0.08), rgba(244, 239, 230, 0.08), rgba(220, 20, 60, 0.08), rgba(111, 149, 234, 0.08));
   padding: 0.95rem 0;
 }
 
@@ -1342,5 +1349,193 @@ input[type="range"] {
   }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ==========================================================================
+   Dhaka-Weave Card Textures (Nepal flag palette)
+   ========================================================================== */
+
+.pillar-card,
+.pub-card,
+.metric-card,
+.eye-stage-card,
+.lab-shell,
+.collab-card,
+.iris-portrait-frame,
+.timeline-item,
+.contact-card {
+  background-image: var(--dhaka-band), var(--dhaka-texture);
+  background-size: 100% 4px, 48px 48px;
+  background-repeat: no-repeat, repeat;
+  background-position: top left, center;
+}
+
+.p-metric,
+.stat-chip {
+  background-image: var(--dhaka-texture);
+  background-size: 36px 36px;
+}
+
+.btn-primary {
+  background: var(--crimson);
+  color: #ffffff;
+}
+
+.filter-pill.active,
+.track-btn.active {
+  background: var(--crimson);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Latest Research, Timeline & Contact
+   ========================================================================== */
+
+.view-all-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.6rem;
+}
+
+.pub-summary {
+  margin: 0.15rem 0 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.sim-note {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 0;
+}
+
+.timeline {
+  list-style: none;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 0.85rem;
+  align-items: start;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.timeline-year {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: var(--coral);
+}
+
+.timeline-text {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.timeline-text strong {
+  color: var(--text);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface-solid);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
+}
+
+a.contact-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--crimson);
+}
+
+.contact-card strong {
+  font-size: 1rem;
+}
+
+.contact-card span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   All Publications Page
+   ========================================================================== */
+
+.page-hero {
+  padding: 3rem 0 1.5rem;
+  position: relative;
+}
+
+.pub-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.pub-search {
+  flex: 1 1 260px;
+  max-width: 380px;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.pub-search:focus {
+  outline: 2px solid var(--crimson);
+  outline-offset: 1px;
+}
+
+.year-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.6rem 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--coral);
+}
+
+.year-heading::after {
+  content: "";
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--dhaka-band);
+  opacity: 0.55;
+}
+
+@media (max-width: 860px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
   }
 }

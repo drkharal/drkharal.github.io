@@ -26,9 +26,9 @@
   let blinkAnimId = null;
 
   const irisPalettes = [
-    ["#f59e0b", "#10b981", "#06b6d4", "#4f46e5", "#1e1b4b"],
-    ["#fbbf24", "#fb7185", "#a855f7", "#3b82f6", "#1e1b4b"],
-    ["#fde047", "#2dd4bf", "#0ea5e9", "#6366f1", "#0f172a"]
+    ["#6F95EA", "#FFFFFF", "#8FB0FF", "#003893", "#00123A"],
+    ["#9DB8F5", "#FF4A68", "#F4EFE6", "#2F5FC4", "#00123A"],
+    ["#FFFFFF", "#8FB0FF", "#5B8DEF", "#1F4FB5", "#031235"]
   ];
 
   const modeDescriptions = {
@@ -135,8 +135,8 @@
     ctx.clearRect(0, 0, w, h);
 
     const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.72);
-    bgGrad.addColorStop(0, "#131e36");
-    bgGrad.addColorStop(1, "#070b14");
+    bgGrad.addColorStop(0, "#0B2557");
+    bgGrad.addColorStop(1, "#010818");
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, w, h);
 
@@ -177,7 +177,7 @@
 
     ctx.beginPath();
     ctx.arc(ix, iy, irisR + 4, 0, Math.PI * 2);
-    ctx.fillStyle = "#0f172a";
+    ctx.fillStyle = "#031235";
     ctx.fill();
 
     const pal = irisPalettes[irisPaletteIndex];
@@ -192,7 +192,7 @@
     ctx.fillStyle = irisBase;
     ctx.fill();
 
-    const colors = ["#22d3ee", "#a78bfa", "#fbbf24", "#34d399", "#fb7185"];
+    const colors = ["#8FB0FF", "#FFFFFF", "#9DB8F5", "#E8EEF9", "#FF4A68"];
     for (let i = 0; i < 72; i++) {
       const ang = (i / 72) * Math.PI * 2;
       const inner = 30 + (i % 3) * 4;
@@ -221,7 +221,7 @@
 
     ctx.beginPath();
     ctx.arc(ix - 18, iy + 18, 4.5, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(34, 211, 238, 0.55)";
+    ctx.fillStyle = "rgba(143, 176, 255, 0.55)";
     ctx.fill();
     ctx.restore();
 
@@ -230,10 +230,10 @@
     ctx.quadraticCurveTo(cx, cy - lidHeight, w - 46, cy);
     ctx.quadraticCurveTo(cx, cy + lidHeight, 46, cy);
     const rimGrad = ctx.createLinearGradient(46, cy, w - 46, cy);
-    rimGrad.addColorStop(0, "#06b6d4");
-    rimGrad.addColorStop(0.35, "#7c3aed");
-    rimGrad.addColorStop(0.7, "#f43f5e");
-    rimGrad.addColorStop(1, "#f59e0b");
+    rimGrad.addColorStop(0, "#8FB0FF");
+    rimGrad.addColorStop(0.35, "#F4EFE6");
+    rimGrad.addColorStop(0.7, "#DC143C");
+    rimGrad.addColorStop(1, "#6F95EA");
     ctx.strokeStyle = rimGrad;
     ctx.lineWidth = 3;
     ctx.stroke();
@@ -246,7 +246,7 @@
 
     ctx.beginPath();
     ctx.arc(globeX, cy, globeR, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
+    ctx.fillStyle = "rgba(3, 18, 53, 0.9)";
     ctx.fill();
     ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
     ctx.lineWidth = 3;
@@ -255,22 +255,22 @@
     const corneaX = globeX - globeR + 10;
     ctx.beginPath();
     ctx.arc(corneaX, cy, 58, Math.PI * 0.62, Math.PI * 1.38);
-    ctx.strokeStyle = "#22d3ee";
+    ctx.strokeStyle = "#8FB0FF";
     ctx.lineWidth = 4;
     ctx.stroke();
 
     const lensX = globeX - globeR + 54;
     ctx.beginPath();
     ctx.ellipse(lensX, cy, 14, 42, 0, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(34, 211, 238, 0.22)";
+    ctx.fillStyle = "rgba(143, 176, 255, 0.22)";
     ctx.fill();
-    ctx.strokeStyle = "#06b6d4";
+    ctx.strokeStyle = "#8FB0FF";
     ctx.lineWidth = 2;
     ctx.stroke();
 
     ctx.beginPath();
     ctx.arc(globeX, cy, globeR - 6, -Math.PI * 0.38, Math.PI * 0.38);
-    ctx.strokeStyle = "#fbbf24";
+    ctx.strokeStyle = "#9DB8F5";
     ctx.lineWidth = 5;
     ctx.stroke();
 
@@ -278,7 +278,7 @@
     const focalX = globeX + globeR - 8 + focalShift;
     const beamSpread = 28 + (pointerX - 0.5) * 16;
     const rayOffsets = [-beamSpread, -beamSpread * 0.5, 0, beamSpread * 0.5, beamSpread];
-    const spectrum = ["#7c3aed", "#06b6d4", "#10b981", "#f59e0b", "#f43f5e"];
+    const spectrum = ["#F4EFE6", "#8FB0FF", "#FFFFFF", "#6F95EA", "#DC143C"];
 
     rayOffsets.forEach((off, idx) => {
       ctx.beginPath();
@@ -298,7 +298,7 @@
 
     ctx.beginPath();
     ctx.arc(focalX, cy, 7, 0, Math.PI * 2);
-    ctx.fillStyle = "#fbbf24";
+    ctx.fillStyle = "#9DB8F5";
     ctx.fill();
 
     ctx.fillStyle = "rgba(226, 232, 240, 0.78)";
@@ -315,10 +315,10 @@
 
     // Retinal Fundus Sphere
     const fundusGrad = ctx.createRadialGradient(cx + 24, cy, 12, cx, cy, r);
-    fundusGrad.addColorStop(0, "#b91c1c");
-    fundusGrad.addColorStop(0.5, "#9f1239");
-    fundusGrad.addColorStop(0.86, "#4c0519");
-    fundusGrad.addColorStop(1, "#0f172a");
+    fundusGrad.addColorStop(0, "#B01030");
+    fundusGrad.addColorStop(0.5, "#8E0E28");
+    fundusGrad.addColorStop(0.86, "#3A0612");
+    fundusGrad.addColorStop(1, "#031235");
 
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -330,12 +330,12 @@
     const discY = cy;
     ctx.beginPath();
     ctx.ellipse(discX, discY, 24, 28, 0, 0, Math.PI * 2);
-    ctx.fillStyle = "#fde68a";
+    ctx.fillStyle = "#F4EFE6";
     ctx.fill();
 
     ctx.beginPath();
     ctx.ellipse(discX, discY, 11, 13, 0, 0, Math.PI * 2);
-    ctx.fillStyle = "#fffbeb";
+    ctx.fillStyle = "#FFFFFF";
     ctx.fill();
 
     // Retinal Nerve Fiber Layer (RNFL) Radial Striations
@@ -369,7 +369,7 @@
     // Circumpapillary OCT Scan Circle
     ctx.beginPath();
     ctx.arc(discX, discY, 64, 0, Math.PI * 2);
-    ctx.strokeStyle = "#22d3ee";
+    ctx.strokeStyle = "#8FB0FF";
     ctx.lineWidth = 2.4;
     ctx.setLineDash([6, 4]);
     ctx.stroke();
@@ -381,7 +381,7 @@
     const sy = discY + Math.sin(scanAngle) * 64;
     ctx.beginPath();
     ctx.arc(sx, sy, 6, 0, Math.PI * 2);
-    ctx.fillStyle = "#22d3ee";
+    ctx.fillStyle = "#8FB0FF";
     ctx.fill();
 
     // Mini RNFL TSNIT Wave Panel on Right Side of Canvas
@@ -389,13 +389,13 @@
     const py = 74;
     const pw = 180;
     const ph = 220;
-    ctx.fillStyle = "rgba(15, 23, 42, 0.84)";
-    ctx.strokeStyle = "rgba(34, 211, 238, 0.35)";
+    ctx.fillStyle = "rgba(3, 18, 53, 0.84)";
+    ctx.strokeStyle = "rgba(143, 176, 255, 0.35)";
     ctx.lineWidth = 1.5;
     ctx.fillRect(px, py, pw, ph);
     ctx.strokeRect(px, py, pw, ph);
 
-    ctx.fillStyle = "#22d3ee";
+    ctx.fillStyle = "#8FB0FF";
     ctx.font = "11px monospace";
     ctx.fillText("RNFL vs Axon Profile", px + 14, py + 24);
 
@@ -409,7 +409,7 @@
       if (i === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = "#22d3ee";
+    ctx.strokeStyle = "#8FB0FF";
     ctx.lineWidth = 2.5;
     ctx.stroke();
 
@@ -423,7 +423,7 @@
       if (i === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = "#f59e0b";
+    ctx.strokeStyle = "#6F95EA";
     ctx.lineWidth = 2;
     ctx.stroke();
 
@@ -436,9 +436,9 @@
     ctx.lineWidth = 1;
     ctx.stroke();
 
-    ctx.fillStyle = "#22d3ee";
+    ctx.fillStyle = "#8FB0FF";
     ctx.fillText("— Total OCT RNFL", px + 14, py + 196);
-    ctx.fillStyle = "#fbbf24";
+    ctx.fillStyle = "#9DB8F5";
     ctx.fillText("— Non-axonal Floor", px + 14, py + 211);
   }
 
@@ -509,7 +509,7 @@
     const h = onhLabCanvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    ctx.fillStyle = "#080d18";
+    ctx.fillStyle = "#020C22";
     ctx.fillRect(0, 0, w, h);
 
     // Left: Optic Nerve Head Cupping Illustration
@@ -521,23 +521,23 @@
     // Peripapillary halo
     ctx.beginPath();
     ctx.arc(cx, cy, discR + 14, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(244, 63, 94, 0.2)";
+    ctx.fillStyle = "rgba(220, 20, 60, 0.2)";
     ctx.fill();
 
     // Neuroretinal Rim (Coral/Amber)
     ctx.beginPath();
     ctx.arc(cx, cy, discR, 0, Math.PI * 2);
-    ctx.fillStyle = "#fb923c";
+    ctx.fillStyle = "#FF8FA0";
     ctx.fill();
 
     // Expanding Optic Cup
     ctx.beginPath();
     ctx.arc(cx, cy, cupR, 0, Math.PI * 2);
-    ctx.fillStyle = "#fef3c7";
+    ctx.fillStyle = "#FFFFFF";
     ctx.fill();
 
     // Vessels bending over cup edge
-    ctx.strokeStyle = "#e11d48";
+    ctx.strokeStyle = "#DC143C";
     ctx.lineWidth = 2.4;
     [
       [[cx - 6, cy], [cx - 12, cy - cupR], [cx + 22, cy - 82]],
@@ -573,7 +573,7 @@
       if (i === 0) ctx.moveTo(gx + 10 + i, y);
       else ctx.lineTo(gx + 10 + i, y);
     }
-    ctx.strokeStyle = "#22d3ee";
+    ctx.strokeStyle = "#8FB0FF";
     ctx.lineWidth = 2.6;
     ctx.stroke();
 
@@ -586,14 +586,14 @@
       if (i === 0) ctx.moveTo(gx + 10 + i, y);
       else ctx.lineTo(gx + 10 + i, y);
     }
-    ctx.strokeStyle = "#fbbf24";
+    ctx.strokeStyle = "#9DB8F5";
     ctx.lineWidth = 2.2;
     ctx.stroke();
 
-    ctx.fillStyle = "#22d3ee";
+    ctx.fillStyle = "#8FB0FF";
     ctx.fillText("OCT RNFL Profile", gx + 8, gy - 10);
     ctx.fillText("— Total OCT", gx + 10, gy + gh + 20);
-    ctx.fillStyle = "#fbbf24";
+    ctx.fillStyle = "#9DB8F5";
     ctx.fillText("— Non-Axonal", gx + 10, gy + gh + 36);
   }
 
@@ -703,10 +703,10 @@
 
     if (lux < 60) {
       luxReadout.textContent = `${lux} lx (Dark Room)`;
-      pupilStage.style.backgroundColor = "#090f1d";
+      pupilStage.style.backgroundColor = "#020A1F";
     } else if (lux < 450) {
       luxReadout.textContent = `${lux} lx (Clinic)`;
-      pupilStage.style.backgroundColor = "#1e293b";
+      pupilStage.style.backgroundColor = "#0B2150";
     } else {
       luxReadout.textContent = `${lux} lx (Daylight)`;
       pupilStage.style.backgroundColor = "#475569";
@@ -777,10 +777,10 @@
   let loadedPublications = [];
 
   const topicMeta = {
-    rnfl: { label: "RNFL & Glaucoma", color: "#22d3ee" },
-    vascular: { label: "Vascular & IOP", color: "#fb7185" },
-    transcriptomics: { label: "Transcriptomics", color: "#a78bfa" },
-    clinical: { label: "Choroid, Myopia & VEP", color: "#fbbf24" }
+    rnfl: { label: "RNFL & Glaucoma", color: "#8FB0FF" },
+    vascular: { label: "Vascular & IOP", color: "#FF4A68" },
+    transcriptomics: { label: "Transcriptomics", color: "#FFFFFF" },
+    clinical: { label: "Choroid, Myopia & VEP", color: "#9DB8F5" }
   };
 
   function showToast(msg) {
