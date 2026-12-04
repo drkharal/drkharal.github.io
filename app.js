@@ -12,18 +12,7 @@
     scrollSpectrum.style.width = `${pct.toFixed(1)}%`;
   }, { passive: true });
 
-  // 2. Optical Light <-> Exam Dark Room Toggle
-  const themeToggle = document.getElementById("themeToggle");
-  const themeLabel = document.getElementById("themeLabel");
-  themeToggle.addEventListener("click", () => {
-    const root = document.documentElement;
-    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    themeLabel.textContent = next === "dark" ? "Optical Light" : "Exam Dark Room";
-    drawEyeVisualizer();
-  });
-
-  // 3. Interactive Ocular Visualizer (Hero Canvas)
+  // 2. Interactive Ocular Visualizer (Hero Canvas)
   const eyeCanvas = document.getElementById("eyeCanvas");
   const eyeCtx = eyeCanvas.getContext("2d");
   const telemetry = document.getElementById("eyeTelemetry");
@@ -777,9 +766,22 @@
   luxSlider.addEventListener("input", updatePupilOpticsLab);
   sphereSlider.addEventListener("input", updatePupilOpticsLab);
 
-  // 6. Publications Filter & Copy Citation Toast
+  // 6. Dynamic Publications Loader, Filter & Copy Citation Toast
   const toast = document.getElementById("toast");
+  const pubList = document.getElementById("pubList");
+  const scholarStatsBar = document.getElementById("scholarStatsBar");
+  const heroPubCount = document.getElementById("heroPubCount");
+  const pubFilters = document.getElementById("pubFilters");
   let toastTimer = null;
+  let activeTopicFilter = "all";
+  let loadedPublications = [];
+
+  const topicMeta = {
+    rnfl: { label: "RNFL & Glaucoma", color: "#22d3ee" },
+    vascular: { label: "Vascular & IOP", color: "#fb7185" },
+    transcriptomics: { label: "Transcriptomics", color: "#a78bfa" },
+    clinical: { label: "Choroid, Myopia & VEP", color: "#fbbf24" }
+  };
 
   function showToast(msg) {
     toast.textContent = msg;
@@ -788,28 +790,169 @@
     toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
   }
 
-  document.querySelectorAll(".filter-pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      const topic = pill.dataset.filter;
-      document.querySelectorAll(".filter-pill").forEach((p) => p.classList.toggle("active", p === pill));
-      document.querySelectorAll(".pub-card").forEach((card) => {
-        card.classList.toggle("hidden", topic !== "all" && card.dataset.topic !== topic);
-      });
-    });
-  });
+  function formatCitation(pub) {
+    const yearPart = pub.year ? ` (${pub.year}).` : ".";
+    const venuePart = pub.venue ? ` ${pub.venue}.` : "";
+    return `${pub.authors || "Kharal, A."}${yearPart} ${pub.title}.${venuePart}`.trim();
+  }
 
-  document.querySelectorAll(".copy-cite").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const cite = btn.dataset.cite;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(cite).then(() => {
-          showToast("Citation copied to clipboard");
-        }).catch(() => {
-          showToast("Citation ready in console");
-        });
-      } else {
-        showToast("Citation ready");
+  function renderStats(payload) {
+    scholarStatsBar.innerHTML = "";
+    const chips = [
+      `${payload.count ?? loadedPublications.length} Publications`
+    ];
+    if (payload.stats && typeof payload.stats.totalCitations === "number") {
+      chips.push(`${payload.stats.totalCitations} Total Citations`);
+      chips.push(`h-index ${payload.stats.hIndex}`);
+      chips.push(`i10-index ${payload.stats.i10Index}`);
+    }
+    if (payload.updatedAt) {
+      chips.push(`Synced ${payload.updatedAt.slice(0, 10)}`);
+    }
+    chips.forEach((text) => {
+      const span = document.createElement("span");
+      span.className = "stat-chip";
+      span.textContent = text;
+      scholarStatsBar.appendChild(span);
+    });
+  }
+
+  function updateFilterCounts() {
+    const counts = { all: loadedPublications.length, rnfl: 0, vascular: 0, transcriptomics: 0, clinical: 0 };
+    loadedPublications.forEach((p) => {
+      if (counts[p.topic] !== undefined) counts[p.topic] += 1;
+    });
+    pubFilters.querySelectorAll(".filter-pill").forEach((pill) => {
+      const key = pill.dataset.filter;
+      const baseLabel = key === "all" ? "All" : (topicMeta[key]?.label || key);
+      pill.textContent = `${baseLabel} (${counts[key] ?? 0})`;
+    });
+  }
+
+  function renderPublications() {
+    pubList.innerHTML = "";
+    const filtered = loadedPublications.filter((p) => activeTopicFilter === "all" || p.topic === activeTopicFilter);
+
+    if (!filtered.length) {
+      const empty = document.createElement("div");
+      empty.className = "pub-card";
+      empty.textContent = "No publications in this category yet.";
+      pubList.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach((pub) => {
+      const meta = topicMeta[pub.topic] || topicMeta.rnfl;
+      const card = document.createElement("article");
+      card.className = "pub-card";
+      card.dataset.topic = pub.topic;
+
+      const main = document.createElement("div");
+      main.className = "pub-main";
+
+      const metaRow = document.createElement("div");
+      metaRow.className = "pub-meta";
+
+      const badge = document.createElement("span");
+      badge.className = "topic-badge";
+      badge.style.setProperty("--badge", meta.color);
+      badge.textContent = meta.label;
+      metaRow.appendChild(badge);
+
+      const yearVenue = document.createElement("span");
+      yearVenue.className = "pub-year";
+      const parts = [];
+      if (pub.year) parts.push(String(pub.year));
+      if (pub.venue) parts.push(pub.venue);
+      else parts.push("Google Scholar Entry");
+      yearVenue.textContent = parts.join(" • ");
+      metaRow.appendChild(yearVenue);
+
+      if (pub.citations > 0) {
+        const citePill = document.createElement("span");
+        citePill.className = "cite-pill";
+        citePill.textContent = `Cited by ${pub.citations}`;
+        metaRow.appendChild(citePill);
       }
+
+      const h3 = document.createElement("h3");
+      h3.textContent = pub.title;
+
+      const authors = document.createElement("p");
+      authors.className = "pub-authors";
+      authors.textContent = pub.authors || "Anish Kharal";
+
+      main.appendChild(metaRow);
+      main.appendChild(h3);
+      main.appendChild(authors);
+
+      const actions = document.createElement("div");
+      actions.className = "pub-actions";
+
+      if (pub.url) {
+        const link = document.createElement("a");
+        link.className = "btn-mini";
+        link.href = pub.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Scholar ↗";
+        actions.appendChild(link);
+      }
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "btn-mini copy-cite";
+      copyBtn.textContent = "Copy Citation";
+      copyBtn.addEventListener("click", () => {
+        const cite = formatCitation(pub);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cite).then(() => {
+            showToast("Citation copied to clipboard");
+          }).catch(() => {
+            showToast("Citation ready");
+          });
+        } else {
+          showToast("Citation ready");
+        }
+      });
+      actions.appendChild(copyBtn);
+
+      card.appendChild(main);
+      card.appendChild(actions);
+      pubList.appendChild(card);
+    });
+  }
+
+  async function loadDynamicPublications() {
+    const todayStamp = new Date().toISOString().slice(0, 10);
+    try {
+      const res = await fetch(`/data/publications.json?v=${todayStamp}`, { cache: "no-cache" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const payload = await res.json();
+      loadedPublications = Array.isArray(payload.publications) ? payload.publications : [];
+      heroPubCount.textContent = String(loadedPublications.length);
+      renderStats(payload);
+      updateFilterCounts();
+      renderPublications();
+    } catch (_err) {
+      scholarStatsBar.innerHTML = "";
+      const note = document.createElement("span");
+      note.className = "stat-chip";
+      note.textContent = "Serve over HTTP or view on drkharal.github.io to load /data/publications.json";
+      scholarStatsBar.appendChild(note);
+      pubList.innerHTML = "";
+      const fallback = document.createElement("div");
+      fallback.className = "pub-card";
+      fallback.textContent = "Unable to fetch /data/publications.json in local file mode. Open via GitHub Pages or a local server to load the live synced publications.";
+      pubList.appendChild(fallback);
+    }
+  }
+
+  pubFilters.querySelectorAll(".filter-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      activeTopicFilter = pill.dataset.filter;
+      pubFilters.querySelectorAll(".filter-pill").forEach((p) => p.classList.toggle("active", p === pill));
+      renderPublications();
     });
   });
 
@@ -832,9 +975,10 @@
     inquiryTopic.value = document.querySelector(".track-btn.active").dataset.track;
   });
 
-  // Initialize Visualizers
+  // Initialize Visualizers & Dynamic Publications
   drawEyeVisualizer();
   updateOnhLab();
   drawIshiharaPlate();
   updatePupilOpticsLab();
+  loadDynamicPublications();
 })();

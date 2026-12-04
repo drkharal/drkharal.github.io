@@ -1,0 +1,38 @@
+name: Daily Google Scholar Sync
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-scholar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Extract publications from Google Scholar
+        env:
+          ALLOW_KEEP_EXISTING: "1"
+        run: python3 scripts/fetch_scholar.py
+
+      - name: Commit and push updated publications JSON
+        run: |
+          if git diff --quiet data/publications.json; then
+            echo "No changes in data/publications.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/publications.json
+          git commit -m "chore: daily Google Scholar sync"
+          git push

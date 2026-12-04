@@ -1,11 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anish Kharal, B. Optom., Ph.D. — Visual Neuroscience, Ocular Imaging &amp; Glaucoma</title>
   <meta name="description" content="Research portfolio of Anish Kharal, B. Optom., Ph.D. (University of Houston) — Visual Neuroscience, Ocular Imaging, Retinal Nerve Fiber Layer, and Glaucoma Research." />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="canonical" href="https://drkharal.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://drkharal.github.io/" />
+  <meta property="og:title" content="Anish Kharal, B. Optom., Ph.D. — Visual Neuroscience, Ocular Imaging &amp; Glaucoma" />
+  <meta property="og:description" content="Research portfolio of Anish Kharal, B. Optom., Ph.D. (University of Houston) — Visual Neuroscience, Ocular Imaging, Retinal Nerve Fiber Layer, and Glaucoma Research." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <!-- Spectral Iris Scroll Progress Bar -->
@@ -60,10 +66,6 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Optical Light and Exam Dark Room Mode">
-          <span class="theme-dot" aria-hidden="true"></span>
-          <span id="themeLabel">Exam Dark Room</span>
-        </button>
         <a href="#collaborate" class="btn btn-prism">Collaborate</a>
       </div>
     </div>
@@ -92,7 +94,7 @@
           </p>
 
           <div class="hero-cta-row">
-            <a href="#publications" class="btn btn-primary">Browse Publications (9)</a>
+            <a href="#publications" class="btn btn-primary">Browse Publications (<span id="heroPubCount">18</span>)</a>
             <a href="#vision-lab" class="btn btn-outline">Interactive Eye &amp; ONH Lab ↓</a>
             <a href="https://scholar.google.com/citations?user=6iDSWIkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
               Google Scholar ↗
@@ -469,7 +471,7 @@
     </section>
 
     <!-- ======================================================= -->
-    <!-- SECTION 3: REAL PUBLICATIONS ARCHIVE                    -->
+    <!-- SECTION 3: DYNAMIC PUBLICATIONS ARCHIVE                 -->
     <!-- ======================================================= -->
     <section id="publications" class="section-block">
       <div class="container">
@@ -478,173 +480,25 @@
             <span class="section-kicker" style="color: var(--coral);">03 / Peer-Reviewed Papers &amp; ARVO Abstracts</span>
             <h2 class="section-title">Publications by Anish Kharal</h2>
             <p class="section-lead">
-              Indexed research spanning 2019–2026 across <em>Investigative Ophthalmology &amp; Visual Science</em>, <em>Documenta Ophthalmologica</em>, and <em>Clinical Optometry</em>.
+              Automatically synced daily from Google Scholar into <code>/data/publications.json</code>.
               <a href="https://scholar.google.com/citations?user=6iDSWIkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="inline-scholar-link">Open Google Scholar Profile ↗</a>
             </p>
+            <div class="scholar-stats-bar" id="scholarStatsBar" aria-live="polite">
+              <span class="stat-chip">Loading Scholar metrics…</span>
+            </div>
           </div>
 
-          <div class="filter-pills" role="group" aria-label="Filter publications by topic">
-            <button type="button" class="filter-pill active" data-filter="all">All (9)</button>
-            <button type="button" class="filter-pill" data-filter="rnfl">RNFL &amp; Axons</button>
+          <div class="filter-pills" id="pubFilters" role="group" aria-label="Filter publications by topic">
+            <button type="button" class="filter-pill active" data-filter="all">All</button>
+            <button type="button" class="filter-pill" data-filter="rnfl">RNFL &amp; Glaucoma</button>
             <button type="button" class="filter-pill" data-filter="vascular">Vascular &amp; IOP</button>
             <button type="button" class="filter-pill" data-filter="transcriptomics">Transcriptomics</button>
-            <button type="button" class="filter-pill" data-filter="clinical">Choroid &amp; VEP</button>
+            <button type="button" class="filter-pill" data-filter="clinical">Choroid, Myopia &amp; VEP</button>
           </div>
         </div>
 
         <div class="pub-list" id="pubList">
-          <article class="pub-card" data-topic="rnfl">
-            <div class="pub-main">
-              <div class="pub-meta">
-                <span class="topic-badge" style="--badge: #06B6D4;">RNFL &amp; Axons</span>
-                <span class="pub-year">2026 • Investigative Ophthalmology &amp; Visual Science (IOVS)</span>
-              </div>
-              <h3>Axon Content of the Circumpapillary Nerve Fiber Layer in Experimental Glaucoma</h3>
-              <p class="pub-authors">Anish Kharal, Mitchell Sullivan, Nimesh Bhikhu Patel</p>
-              <p class="pub-takeaway">
-                <strong>Focus:</strong> Evaluates how OCT measurements reflect true axon counts by dissecting axonal and non-axonal structural composition in experimental glaucoma.
-              </p>
-            </div>
-            <div class="pub-actions">
-              <button type="button" class="btn-mini copy-cite" data-cite="Kharal, A., Sullivan, M., &amp; Patel, N. B. (2026). Axon Content of the Circumpapillary Nerve Fiber Layer in Experimental Glaucoma. Investigative Ophthalmology &amp; Visual Science.">Copy Citation</button>
-            </div>
-          </article>
-
-          <article class="pub-card" data-topic="vascular">
-            <div class="pub-main">
-              <div class="pub-meta">
-                <span class="topic-badge" style="--badge: #F43F5E;">Vascular &amp; IOP</span>
-                <span class="pub-year">2026 • IOVS / ARVO Annual Meeting Abstract</span>
-              </div>
-              <h3>Capillary Remodeling in the Circumpapillary Retinal Nerve Fiber Layer of Experimental Glaucoma</h3>
-              <p class="pub-authors">Anish Kharal, Alan Burns, Nimesh Bhikhu Patel</p>
-              <p class="pub-takeaway">
-                <strong>Focus:</strong> Compares peripapillary capillary morphology in ocular hypertensive eyes versus control eyes in a non-human primate glaucoma model.
-              </p>
-            </div>
-            <div class="pub-actions">
-              <button type="button" class="btn-mini copy-cite" data-cite="Kharal, A., Burns, A., &amp; Patel, N. B. (2026). Capillary Remodeling in the Circumpapillary Retinal Nerve Fiber Layer of Experimental Glaucoma. IOVS.">Copy Citation</button>
-            </div>
-          </article>
-
-          <article class="pub-card" data-topic="transcriptomics">
-            <div class="pub-main">
-              <div class="pub-meta">
-                <span class="topic-badge" style="--badge: #7C3AED;">Transcriptomics</span>
-                <span class="pub-year">2026 • IOVS / ARVO Annual Meeting Abstract</span>
-              </div>
-              <h3>Transcriptomic Changes in the Non-Human Primate Optic Nerve Head and Peripapillary Region in Early Experimental Glaucoma</h3>
-              <p class="pub-authors">V. Salama, J. O'Brien, P. Gunaratne, Anish Kharal, Zhihui She, L. Della Santina, et al.</p>
-              <p class="pub-takeaway">
-                <strong>Focus:</strong> Single-nuclei RNA sequencing profiling gene-expression shifts across RGCs, astrocytes, microglia, oligodendrocytes, and fibroblasts.
-              </p>
-            </div>
-            <div class="pub-actions">
-              <button type="button" class="btn-mini copy-cite" data-cite="Salama, V., O'Brien, J., Gunaratne, P., Kharal, A., She, Z., Della Santina, L., et al. (2026). Transcriptomic Changes in the Non-Human Primate Optic Nerve Head and Peripapillary Region in Early Experimental Glaucoma. IOVS.">Copy Citation</button>
-            </div>
-          </article>
-
-          <article class="pub-card" data-topic="rnfl">
-            <div class="pub-main">
-              <div class="pub-meta">
-                <span class="topic-badge" style="--badge: #06B6D4;">RNFL &amp; Axons</span>
-                <span class="pub-year">2025 • IOVS / ARVO Annual Meeting Abstract</span>
-              </div>
-              <h3>Non-ganglion Cells Distribution in the circumpapillary NFL in Experimental Glaucoma</h3>
-              <p class="pub-authors">Anish Kharal, Nimesh Bhikhu Patel</p>
-              <p class="pub-takeaway">
-                <strong>Focus:</strong> Analyzes regional distributions of non-ganglion cellular populations within the circumpapillary retinal nerve fiber layer.
-              </p>
-            </div>
-            <div class="pub-actions">
-              <button type="button" class="btn-mini copy-cite" data-cite="Kharal, A., &amp; Patel, N. B. (2025). Non-ganglion Cells Distribution in the circumpapillary NFL in Experimental Glaucoma. IOVS.">Copy Citation</button>
-            </div>
-          </article>
-
-          <article class="pub-card" data-topic="transcriptomics">
-            <div class="pub-main">
-              <div class="pub-meta">
-                <span class="topic-badge" style="--badge: #7C3AED;">Transcriptomics</span>
-                <span class="pub-year">2025 • IOVS / ARVO Annual Meeting Abstract</span>
-              </div>
-              <h3>Cell atlas of the non-human primate optic nerve head and peripapillary region reveals transcriptomic diversity</h3>
-              <p class="pub-authors">Anish Kharal &amp; Co-investigators (University of Houston)</p>
-              <p class="pub-takeaway">
-                <strong>Focus:</strong> Establishes a high-resolution cellular transcriptomic atlas of the primate optic nerve head and surrounding peripapillary tissue.
-              </p>
-            </div>
-            <div class="pub-actions">
-              <button type="button" class="btn-mini copy-cite" data-cite="Kharal, A., et al. (2025). Cell atlas of the non-human primate optic nerve head and peripapillary region reveals transcriptomic diversity. IOVS.">Copy Citation</button>
-            </div>
-          </article>
-
-          <article class="pub-card" data-topic="vascular">
-            <div class="pub-main">
-              <div class="pub-meta">
-                <span class="topic-badge" style="--badge: #F43F5E;">Vascular &amp; IOP</span>
-                <span class="pub-year">2024 • IOVS / ARVO Annual Meeting Abstract</span>
-              </div>
-              <h3>Optic Nerve Head Blood Flow Response to IOP Challenge in Early Experimental Glaucoma</h3>
-              <p class="pub-authors">Anish Kharal, Nimesh Patel</p>
-              <p class="pub-takeaway">
-                <strong>Focus:</strong> Uses laser speckle flowgraphy (LSFG) to measure optic nerve head hemodynamic responses during controlled intraocular pressure challenges.
-              </p>
-            </div>
-            <div class="pub-actions">
-              <button type="button" class="btn-mini copy-cite" data-cite="Kharal, A., &amp; Patel, N. (2024). Optic Nerve Head Blood Flow Response to IOP Challenge in Early Experimental Glaucoma. IOVS.">Copy Citation</button>
-            </div>
-          </article>
-
-          <article class="pub-card" data-topic="rnfl">
-            <div class="pub-main">
-              <div class="pub-meta">
-                <span class="topic-badge" style="--badge: #06B6D4;">RNFL &amp; Axons</span>
-                <span class="pub-year">2023 • IOVS / ARVO Annual Meeting Abstract</span>
-              </div>
-              <h3>Axonal and Non-axonal Contributions to Circumpapillary Retinal Nerve Fiber Layer in Experimental Glaucoma</h3>
-              <p class="pub-authors">Anish Kharal, Nimesh Bhikhu Patel</p>
-              <p class="pub-takeaway">
-                <strong>Focus:</strong> Dissects tissue-layer alterations and cellular density shifts in experimental glaucoma models compared with healthy control eyes.
-              </p>
-            </div>
-            <div class="pub-actions">
-              <button type="button" class="btn-mini copy-cite" data-cite="Kharal, A., &amp; Patel, N. B. (2023). Axonal and Non-axonal Contributions to Circumpapillary Retinal Nerve Fiber Layer in Experimental Glaucoma. IOVS.">Copy Citation</button>
-            </div>
-          </article>
-
-          <article class="pub-card" data-topic="clinical">
-            <div class="pub-main">
-              <div class="pub-meta">
-                <span class="topic-badge" style="--badge: #F59E0B;">Choroid &amp; VEP</span>
-                <span class="pub-year">2020 • Documenta Ophthalmologica</span>
-              </div>
-              <h3>Flash VEP in clinically stable pre-term and full-term infants</h3>
-              <p class="pub-authors">Anish Kharal, Safal Khanal, Jyoti B. Shrestha, Gaurish Shrestha, Nabin Paudel</p>
-              <p class="pub-takeaway">
-                <strong>Focus:</strong> Found delayed P2 peak times and reduced P2 amplitudes at 6 months corrected age in clinically stable pre-term infants compared with full-term infants.
-              </p>
-            </div>
-            <div class="pub-actions">
-              <button type="button" class="btn-mini copy-cite" data-cite="Kharal, A., Khanal, S., Shrestha, J. B., Shrestha, G., &amp; Paudel, N. (2020). Flash VEP in clinically stable pre-term and full-term infants. Documenta Ophthalmologica.">Copy Citation</button>
-            </div>
-          </article>
-
-          <article class="pub-card" data-topic="clinical">
-            <div class="pub-main">
-              <div class="pub-meta">
-                <span class="topic-badge" style="--badge: #F59E0B;">Choroid &amp; VEP</span>
-                <span class="pub-year">2019 • Clinical Optometry</span>
-              </div>
-              <h3>Sub-foveal choroidal thickness in healthy Nepalese population</h3>
-              <p class="pub-authors">Parash Gyawali, Ranju Kharel Sitaula, Anish Kharal, Asmita Bhusal, Manisha Paudel, Sagun Narayan Joshi</p>
-              <p class="pub-takeaway">
-                <strong>Focus:</strong> Established SD-OCT baseline sub-foveal choroidal thickness (310.31 ± 75.70 µm) and observed an age-related thinning of ~3.50 µm/year.
-              </p>
-            </div>
-            <div class="pub-actions">
-              <button type="button" class="btn-mini copy-cite" data-cite="Gyawali, P., Sitaula, R. K., Kharal, A., Bhusal, A., Paudel, M., &amp; Joshi, S. N. (2019). Sub-foveal choroidal thickness in healthy Nepalese population. Clinical Optometry.">Copy Citation</button>
-            </div>
-          </article>
+          <div class="pub-card">Loading publications from Google Scholar feed…</div>
         </div>
       </div>
     </section>
@@ -751,12 +605,13 @@
         <strong>Anish Kharal, B. Optom., Ph.D.</strong> — Visual Neuroscience, Ocular Imaging &amp; Glaucoma
       </div>
       <div class="footer-note">
+        <a href="https://drkharal.github.io/">drkharal.github.io</a> •
         <a href="https://scholar.google.com/citations?user=6iDSWIkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
       </div>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>
