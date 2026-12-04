@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anish Kharal, B. Optom., Ph.D. — Visual Neuroscience, Ocular Imaging &amp; Glaucoma</title>
+  <meta name="description" content="Research portfolio of Anish Kharal, B. Optom., Ph.D. (University of Houston) — Visual Neuroscience, Ocular Imaging, Retinal Nerve Fiber Layer, and Glaucoma Research." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Spectral Iris Scroll Progress Bar -->
+  <div class="scroll-spectrum" id="scrollSpectrum" aria-hidden="true"></div>
+
+  <!-- SVG Color Blindness Simulation Filters -->
+  <svg class="sr-only-svg" aria-hidden="true">
+    <defs>
+      <filter id="filter-protanopia">
+        <feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0" />
+      </filter>
+      <filter id="filter-deuteranopia">
+        <feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.700 0.300 0 0 0  0 0.300 0.700 0 0  0 0 0 1 0" />
+      </filter>
+      <filter id="filter-tritanopia">
+        <feColorMatrix type="matrix" values="0.950 0.050 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Anish Kharal Home">
+        <span class="brand-eye" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38">
+            <defs>
+              <linearGradient id="irisGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#06B6D4" />
+                <stop offset="45%" stop-color="#7C3AED" />
+                <stop offset="80%" stop-color="#F43F5E" />
+                <stop offset="100%" stop-color="#F59E0B" />
+              </linearGradient>
+            </defs>
+            <path d="M4 20C8.5 11.5 14 8 20 8C26 8 31.5 11.5 36 20C31.5 28.5 26 32 20 32C14 32 8.5 28.5 4 20Z" fill="none" stroke="url(#irisGrad)" stroke-width="2.4" />
+            <circle cx="20" cy="20" r="7.2" fill="url(#irisGrad)" opacity="0.92" />
+            <circle cx="20" cy="20" r="3.2" fill="#0B101B" />
+            <circle cx="22.2" cy="17.8" r="1.2" fill="#FFFFFF" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Anish Kharal <span class="cred-inline">B. Optom., Ph.D.</span></strong>
+          <small>Visual Neuroscience • Ocular Imaging • Glaucoma</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#pillars">Research</a>
+        <a href="#vision-lab">Eye Lab</a>
+        <a href="#publications">Publications</a>
+        <a href="#about">Biography</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Optical Light and Exam Dark Room Mode">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span id="themeLabel">Exam Dark Room</span>
+        </button>
+        <a href="#collaborate" class="btn btn-prism">Collaborate</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================= -->
+    <!-- HERO: LIVING EYE, ONH & OCT VISUALIZER                  -->
+    <!-- ======================================================= -->
+    <section class="hero-section">
+      <div class="hero-aurora" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            University of Houston • Visual Neuroscience &amp; Ocular Imaging
+          </div>
+
+          <h1 class="hero-title">
+            Illuminating the optic nerve head, retinal layers &amp;
+            <span class="spectral-text">the science of sight.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            I’m <strong>Anish Kharal, B. Optom., Ph.D.</strong>—an optometrist and vision scientist investigating circumpapillary retinal nerve fiber layer (RNFL) composition, optic nerve head blood flow, capillary remodeling, and single-nuclei transcriptomics in glaucoma.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#publications" class="btn btn-primary">Browse Publications (9)</a>
+            <a href="#vision-lab" class="btn btn-outline">Interactive Eye &amp; ONH Lab ↓</a>
+            <a href="https://scholar.google.com/citations?user=6iDSWIkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              Google Scholar ↗
+            </a>
+          </div>
+
+          <!-- Domain-Grounded Focus Strip -->
+          <div class="hero-metrics" aria-label="Research Focus Areas">
+            <div class="metric-card" style="--accent: var(--cyan);">
+              <span class="metric-value">RNFL / OCT</span>
+              <span class="metric-label">Axonal &amp; Non-Axonal Structure</span>
+            </div>
+            <div class="metric-card" style="--accent: var(--coral);">
+              <span class="metric-value">ONH / LSFG</span>
+              <span class="metric-label">Hemodynamics &amp; Capillaries</span>
+            </div>
+            <div class="metric-card" style="--accent: var(--violet);">
+              <span class="metric-value">snRNA-seq</span>
+              <span class="metric-label">Optic Nerve Cell Atlas</span>
+            </div>
+            <div class="metric-card" style="--accent: var(--amber);">
+              <span class="metric-value">SFCT &amp; VEP</span>
+              <span class="metric-label">Choroid &amp; Visual Pathways</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Eye Canvas Stage -->
+        <div class="hero-stage">
+          <div class="eye-stage-card">
+            <div class="eye-stage-header">
+              <span class="stage-title">Interactive Ocular Visualizer</span>
+              <div class="stage-controls-right">
+                <button type="button" class="blink-pill" id="blinkEyeBtn" title="Blink &amp; cycle iris palette">Blink Eye</button>
+                <span class="stage-telemetry" id="eyeTelemetry">Gaze 0°, 0° • 555 nm</span>
+              </div>
+            </div>
+
+            <div class="canvas-wrap">
+              <canvas id="eyeCanvas" width="520" height="390" aria-label="Interactive colorful visualization of the human eye, circumpapillary OCT scan, and optical refraction"></canvas>
+            </div>
+
+            <!-- Switch between 3 Eye Views -->
+            <div class="eye-mode-bar" role="tablist" aria-label="Ocular View Modes">
+              <button type="button" class="eye-mode-btn active" data-eye-mode="iris" role="tab" aria-selected="true">
+                <span class="swatch" style="background:#06B6D4"></span>
+                Spectral Iris
+              </button>
+              <button type="button" class="eye-mode-btn" data-eye-mode="retina" role="tab" aria-selected="false">
+                <span class="swatch" style="background:#F43F5E"></span>
+                ONH &amp; RNFL OCT
+              </button>
+              <button type="button" class="eye-mode-btn" data-eye-mode="refraction" role="tab" aria-selected="false">
+                <span class="swatch" style="background:#7C3AED"></span>
+                Optical Pathway
+              </button>
+            </div>
+            <p class="eye-mode-caption" id="eyeModeCaption">
+              Move your cursor to make the eye follow you—or click the eye to blink and shift its spectral iris palette.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Playful Interactive Vision Fact Ribbon -->
+    <div class="fact-ribbon">
+      <div class="container fact-inner">
+        <span class="fact-badge">Did Your Eyes Know?</span>
+        <p class="fact-text" id="eyeFactText">
+          Your optic nerve head has zero light receptors—creating a natural blind spot in every eye that your brain seamlessly paints over.
+        </p>
+        <button type="button" class="fact-next-btn" id="nextFactBtn">Next Fact →</button>
+      </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- SECTION 1: 4 RESEARCH PILLARS (ANISH'S REAL WORK)       -->
+    <!-- ======================================================= -->
+    <section id="pillars" class="section-block">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker" style="color: var(--violet);">01 / Research Pillars</span>
+            <h2 class="section-title">From Retinal Nerve Fibers to Cellular Transcriptomics</h2>
+            <p class="section-lead">
+              Toggle between accessible plain-language explanations and technical summaries drawn from Dr. Kharal’s published work.
+            </p>
+          </div>
+
+          <div class="audience-switch" role="group" aria-label="Reading Level Toggle">
+            <button type="button" class="aud-btn active" data-aud="plain">Plain Summary</button>
+            <button type="button" class="aud-btn" data-aud="tech">Technical Abstract</button>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Pillar 1: RNFL & Axonal Content (Cyan) -->
+          <article class="pillar-card" style="--pillar-color: #06B6D4; --pillar-ink: #0891B2;">
+            <div class="pillar-top">
+              <span class="pillar-tag">Circumpapillary RNFL • 490 nm</span>
+              <span class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="44" height="44">
+                  <circle cx="24" cy="24" r="19" fill="none" stroke="#06B6D4" stroke-width="1.6" stroke-dasharray="4 3"/>
+                  <circle cx="24" cy="24" r="12" fill="none" stroke="#06B6D4" stroke-width="2.2"/>
+                  <circle cx="24" cy="24" r="5" fill="#06B6D4" opacity="0.3" stroke="#06B6D4" stroke-width="1.8"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Axonal &amp; Non-Axonal Composition of the RNFL</h3>
+            <p class="pillar-text"
+               data-plain="Standard eye scans measure the thickness of the nerve fiber layer around the optic nerve, but non-nerve tissue also takes up space. My research separates true nerve axons from supporting cells to improve glaucoma tracking."
+               data-tech="Investigating how OCT circumpapillary RNFL thickness reflects true retinal ganglion cell axon counts versus non-axonal and non-ganglion cellular components in experimental glaucoma.">
+              Standard eye scans measure the thickness of the nerve fiber layer around the optic nerve, but non-nerve tissue also takes up space. My research separates true nerve axons from supporting cells to improve glaucoma tracking.
+            </p>
+            <div class="pillar-footer">
+              <span>IOVS • 2023, 2025, 2026</span>
+              <span class="mono-pill">OCT &amp; Histology</span>
+            </div>
+          </article>
+
+          <!-- Pillar 2: ONH Hemodynamics & Capillaries (Coral) -->
+          <article class="pillar-card" style="--pillar-color: #F43F5E; --pillar-ink: #BE123C;">
+            <div class="pillar-top">
+              <span class="pillar-tag">ONH Microvasculature • 640 nm</span>
+              <span class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="44" height="44">
+                  <circle cx="15" cy="24" r="6.5" fill="#F43F5E" opacity="0.22" stroke="#F43F5E" stroke-width="1.8"/>
+                  <path d="M17 21 C25 14 32 12 42 10" fill="none" stroke="#F43F5E" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M17 27 C25 34 32 36 42 38" fill="none" stroke="#F43F5E" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M27 16 C32 19 37 20 43 22" fill="none" stroke="#F43F5E" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+                  <path d="M28 32 C33 29 37 28 43 26" fill="none" stroke="#F43F5E" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Optic Nerve Blood Flow &amp; Capillary Remodeling</h3>
+            <p class="pillar-text"
+               data-plain="Using dye-free laser blood-flow imaging, I examine how delicate vessels around the optic nerve react to intraocular pressure changes and remodel during early glaucoma."
+               data-tech="Combining laser speckle flowgraphy (LSFG) during controlled IOP challenges with peripapillary capillary morphology mapping in ocular hypertensive versus control eyes.">
+              Using dye-free laser blood-flow imaging, I examine how delicate vessels around the optic nerve react to intraocular pressure changes and remodel during early glaucoma.
+            </p>
+            <div class="pillar-footer">
+              <span>IOVS • 2024, 2026</span>
+              <span class="mono-pill">LSFG &amp; IOP</span>
+            </div>
+          </article>
+
+          <!-- Pillar 3: Transcriptomics & Cell Atlas (Violet) -->
+          <article class="pillar-card" style="--pillar-color: #7C3AED; --pillar-ink: #6D28D9;">
+            <div class="pillar-top">
+              <span class="pillar-tag">Optic Nerve Cell Atlas • 420 nm</span>
+              <span class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="44" height="44">
+                  <circle cx="16" cy="18" r="6" fill="#7C3AED" opacity="0.22" stroke="#7C3AED" stroke-width="1.8"/>
+                  <circle cx="32" cy="18" r="6" fill="#7C3AED" opacity="0.22" stroke="#7C3AED" stroke-width="1.8"/>
+                  <circle cx="24" cy="33" r="6" fill="#7C3AED" opacity="0.35" stroke="#7C3AED" stroke-width="1.8"/>
+                  <line x1="20" y1="22" x2="22" y2="28" stroke="#7C3AED" stroke-width="1.6"/>
+                  <line x1="28" y1="22" x2="26" y2="28" stroke="#7C3AED" stroke-width="1.6"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Single-Nuclei Transcriptomics of the Optic Nerve Head</h3>
+            <p class="pillar-text"
+               data-plain="Mapping gene activity cell by cell inside the optic nerve head to uncover how astrocytes, microglia, oligodendrocytes, and retinal ganglion cells respond to early glaucoma."
+               data-tech="Single-nuclei RNA sequencing across non-human primate optic nerve head and peripapillary regions characterizing cell-type diversity and early glaucomatous transcriptomic shifts.">
+              Mapping gene activity cell by cell inside the optic nerve head to uncover how astrocytes, microglia, oligodendrocytes, and retinal ganglion cells respond to early glaucoma.
+            </p>
+            <div class="pillar-footer">
+              <span>IOVS • 2025, 2026</span>
+              <span class="mono-pill">snRNA-seq</span>
+            </div>
+          </article>
+
+          <!-- Pillar 4: Choroid & Visual Electrophysiology (Amber) -->
+          <article class="pillar-card" style="--pillar-color: #F59E0B; --pillar-ink: #B45309;">
+            <div class="pillar-top">
+              <span class="pillar-tag">Choroid &amp; Visual Pathways • 585 nm</span>
+              <span class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="44" height="44">
+                  <path d="M4 28 Q14 28 19 18 Q24 10 29 18 Q34 28 44 28" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M6 36 L14 36 L19 29 L24 40 L29 32 L34 36 L42 36" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Choroidal Thickness &amp; Infant Visual Electrophysiology</h3>
+            <p class="pillar-text"
+               data-plain="Establishing healthy baseline choroidal thickness norms using SD-OCT and evaluating how visual pathways mature in clinically stable pre-term infants via flash VEP."
+               data-tech="SD-OCT normative sub-foveal choroidal thickness profiling (Clinical Optometry, 2019) and flash VEP P2 latency/amplitude comparisons in pre-term versus full-term infants (Doc Ophthalmol, 2020).">
+              Establishing healthy baseline choroidal thickness norms using SD-OCT and evaluating how visual pathways mature in clinically stable pre-term infants via flash VEP.
+            </p>
+            <div class="pillar-footer">
+              <span>Clin Optom • Doc Ophthalmol</span>
+              <span class="mono-pill">SD-OCT &amp; VEP</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- SECTION 2: INTERACTIVE EYE & ONH LAB                    -->
+    <!-- ======================================================= -->
+    <section id="vision-lab" class="section-block section-tinted">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker" style="color: var(--cyan);">02 / Interactive Eye &amp; ONH Lab</span>
+            <h2 class="section-title">Explore Glaucoma Imaging, Color Cones &amp; Visual Optics</h2>
+            <p class="section-lead">
+              Hands-on visual demos connecting Dr. Kharal’s optic nerve head research with foundational optometric science.
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-shell">
+          <div class="lab-tabs" role="tablist" aria-label="Eye Lab Simulators">
+            <button type="button" class="lab-tab active" data-lab="onh" role="tab" aria-selected="true">
+              1. ONH Cupping &amp; RNFL Simulator
+            </button>
+            <button type="button" class="lab-tab" data-lab="color" role="tab" aria-selected="false">
+              2. Color Vision &amp; Cone Filters
+            </button>
+            <button type="button" class="lab-tab" data-lab="pupil" role="tab" aria-selected="false">
+              3. Pupil Dilation &amp; LogMAR Optics
+            </button>
+          </div>
+
+          <!-- LAB 1: ONH & RNFL GLAUCOMA SIMULATOR -->
+          <div class="lab-panel active" id="lab-onh">
+            <div class="lab-controls">
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Simulated Glaucoma / RNFL Loss Stage</span>
+                  <strong class="mono-readout" id="onhStageLabel">Healthy Baseline</strong>
+                </div>
+                <input type="range" id="onhSlider" min="0" max="100" step="5" value="10" />
+                <div class="range-hints"><span>Healthy Control (0%)</span><span>Advanced RNFL Thinning (100%)</span></div>
+              </div>
+
+              <div class="onh-metrics-grid">
+                <div class="p-metric">
+                  <span>Cup-to-Disc Ratio</span>
+                  <strong id="cdrReadout" style="color: var(--coral);">0.32</strong>
+                </div>
+                <div class="p-metric">
+                  <span>Estimated Axon Content</span>
+                  <strong id="axonReadout" style="color: var(--cyan);">94%</strong>
+                </div>
+                <div class="p-metric">
+                  <span>Non-Axonal Fraction</span>
+                  <strong id="nonAxonReadout" style="color: var(--amber);">Normal</strong>
+                </div>
+                <div class="p-metric">
+                  <span>Capillary Perfusion</span>
+                  <strong id="capillaryReadout" style="color: var(--emerald);">Intact</strong>
+                </div>
+              </div>
+
+              <p class="lab-desc">
+                As experimental glaucoma progresses, neuroretinal rim thinning enlarges the optic cup while OCT RNFL measurements retain non-axonal tissue (glia, vessels)—illustrating why separating axonal from non-axonal components matters.
+              </p>
+              <div>
+                <button type="button" class="btn-mini" id="resetOnhBtn">Reset to Healthy Eye</button>
+              </div>
+            </div>
+
+            <div class="lab-stage onh-stage">
+              <canvas id="onhLabCanvas" width="380" height="290" aria-label="Interactive optic nerve head cupping and circumpapillary RNFL TSNIT profile simulator"></canvas>
+            </div>
+          </div>
+
+          <!-- LAB 2: COLOR VISION & CONE PERCEPTION -->
+          <div class="lab-panel" id="lab-color">
+            <div class="lab-controls">
+              <p class="lab-desc">
+                Retinal photoreceptors rely on S-, M-, and L-cones to encode color across the visible spectrum. Can you spot the hidden number in the dots? Toggle cone profiles to see how it shifts.
+              </p>
+              <div class="cone-buttons">
+                <button type="button" class="cone-btn active" data-cone="normal">
+                  <strong>Trichromatic</strong>
+                  <span>Normal L / M / S cones</span>
+                </button>
+                <button type="button" class="cone-btn" data-cone="protanopia">
+                  <strong>Protanopia</strong>
+                  <span>Absent L-cone (Red-weak)</span>
+                </button>
+                <button type="button" class="cone-btn" data-cone="deuteranopia">
+                  <strong>Deuteranopia</strong>
+                  <span>Absent M-cone (Green-weak)</span>
+                </button>
+                <button type="button" class="cone-btn" data-cone="tritanopia">
+                  <strong>Tritanopia</strong>
+                  <span>Absent S-cone (Blue-yellow)</span>
+                </button>
+              </div>
+              <div class="plate-reveal-row">
+                <button type="button" class="btn-mini" id="revealPlateBtn">Reveal Hidden Number</button>
+                <span class="plate-answer" id="plateAnswer"></span>
+              </div>
+            </div>
+
+            <div class="lab-stage color-stage">
+              <div class="ishihara-wrap" id="ishiharaTarget">
+                <canvas id="ishiharaCanvas" width="270" height="270" aria-label="Color vision test plate showing the number 42 in spectral dots"></canvas>
+                <div class="spectrum-bar-mini">
+                  <span>400 nm</span>
+                  <div class="spectrum-gradient"></div>
+                  <span>700 nm</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LAB 3: PUPIL LUX & REFRACTION OPTICS -->
+          <div class="lab-panel" id="lab-pupil">
+            <div class="lab-controls">
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Ambient Illuminance (Pupil Reflex)</span>
+                  <strong class="mono-readout" style="color: var(--violet);" id="luxReadout">350 lx (Clinic)</strong>
+                </div>
+                <input type="range" id="luxSlider" min="5" max="1000" step="5" value="350" />
+                <div class="range-hints"><span>Dark Room (5 lx)</span><span>Bright Daylight (1000 lx)</span></div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Spherical Defocus (LogMAR Chart)</span>
+                  <strong class="mono-readout" id="blurReadout">0.00 D</strong>
+                </div>
+                <input type="range" id="sphereSlider" min="0" max="3.5" step="0.25" value="0" />
+                <div class="range-hints"><span>Emmetropia (0.00 D)</span><span>Myopic Blur (-3.50 D)</span></div>
+              </div>
+
+              <div class="pupil-metrics-row">
+                <div class="p-metric">
+                  <span>Pupil Diameter</span>
+                  <strong id="pupilMm">4.4 mm</strong>
+                </div>
+                <div class="p-metric">
+                  <span>Estimated Acuity</span>
+                  <strong id="acuityScore" style="color: var(--cyan);">20 / 20</strong>
+                  <small class="acuity-fun-note" id="acuityFunNote">Eagle-eye clarity</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-stage dual-optics-stage" id="pupilStage">
+              <svg viewBox="0 0 220 150" class="pupil-svg" aria-label="Live Pupil Dilation Simulator">
+                <defs>
+                  <radialGradient id="liveIrisGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="25%" stop-color="#06B6D4"/>
+                    <stop offset="65%" stop-color="#3B82F6"/>
+                    <stop offset="92%" stop-color="#4C1D95"/>
+                    <stop offset="100%" stop-color="#1E1B4B"/>
+                  </radialGradient>
+                </defs>
+                <path d="M16 75 Q110 12 204 75 Q110 138 16 75 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2.2"/>
+                <circle cx="110" cy="75" r="43" fill="url(#liveIrisGrad)" />
+                <circle id="dynamicPupil" cx="110" cy="75" r="18" fill="#050811"/>
+                <circle cx="122" cy="63" r="4.2" fill="#FFFFFF" opacity="0.9"/>
+              </svg>
+
+              <div class="mini-snellen" id="snellenChart">
+                <div class="snellen-row row-1">E F P</div>
+                <div class="snellen-row row-2">T O Z L</div>
+                <div class="snellen-row row-4">P E C F D</div>
+                <div class="snellen-row row-5">E D F C Z P</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- SECTION 3: REAL PUBLICATIONS ARCHIVE                    -->
+    <!-- ======================================================= -->
+    <section id="publications" class="section-block">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker" style="color: var(--coral);">03 / Peer-Reviewed Papers &amp; ARVO Abstracts</span>
+            <h2 class="section-title">Publications by Anish Kharal</h2>
+            <p class="section-lead">
+              Indexed research spanning 2019–2026 across <em>Investigative Ophthalmology &amp; Visual Science</em>, <em>Documenta Ophthalmologica</em>, and <em>Clinical Optometry</em>.
+              <a href="https://scholar.google.com/citations?user=6iDSWIkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="inline-scholar-link">Open Google Scholar Profile ↗</a>
+            </p>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter publications by topic">
+            <button type="button" class="filter-pill active" data-filter="all">All (9)</button>
+            <button type="button" class="filter-pill" data-filter="rnfl">RNFL &amp; Axons</button>
+            <button type="button" class="filter-pill" data-filter="vascular">Vascular &amp; IOP</button>
+            <button type="button" class="filter-pill" data-filter="transcriptomics">Transcriptomics</button>
+            <button type="button" class="filter-pill" data-filter="clinical">Choroid &amp; VEP</button>
+          </div>
+        </div>
+
+        <div class="pub-list" id="pubList">
+          <article class="pub-card" data-topic="rnfl">
+            <div class="pub-main">
+              <div class="pub-meta">
+                <span class="topic-badge" style="--badge: #06B6D4;">RNFL &amp; Axons</span>
+                <span class="pub-year">2026 • Investigative Ophthalmology &amp; Visual Science (IOVS)</span>
+              </div>
+              <h3>Axon Content of the Circumpapillary Nerve Fiber Layer in Experimental Glaucoma</h3>
+              <p class="pub-authors">Anish Kharal, Mitchell Sullivan, Nimesh Bhikhu Patel</p>
+              <p class="pub-takeaway">
+                <strong>Focus:</strong> Evaluates how OCT measurements reflect true axon counts by dissecting axonal and non-axonal structural composition in experimental glaucoma.
+              </p>
+            </div>
+            <div class="pub-actions">
+              <button type="button" class="btn-mini copy-cite" data-cite="Kharal, A., Sullivan, M., &amp; Patel, N. B. (2026). Axon Content of the Circumpapillary Nerve Fiber Layer in Experimental Glaucoma. Investigative Ophthalmology &amp; Visual Science.">Copy Citation</button>
+            </div>
+          </article>
+
+          <article class="pub-card" data-topic="vascular">
+            <div class="pub-main">
+              <div class="pub-meta">
+                <span class="topic-badge" style="--badge: #F43F5E;">Vascular &amp; IOP</span>
+                <span class="pub-year">2026 • IOVS / ARVO Annual Meeting Abstract</span>
+              </div>
+              <h3>Capillary Remodeling in the Circumpapillary Retinal Nerve Fiber Layer of Experimental Glaucoma</h3>
+              <p class="pub-authors">Anish Kharal, Alan Burns, Nimesh Bhikhu Patel</p>
+              <p class="pub-takeaway">
+                <strong>Focus:</strong> Compares peripapillary capillary morphology in ocular hypertensive eyes versus control eyes in a non-human primate glaucoma model.
+              </p>
+            </div>
+            <div class="pub-actions">
+              <button type="button" class="btn-mini copy-cite" data-cite="Kharal, A., Burns, A., &amp; Patel, N. B. (2026). Capillary Remodeling in the Circumpapillary Retinal Nerve Fiber Layer of Experimental Glaucoma. IOVS.">Copy Citation</button>
+            </div>
+          </article>
+
+          <article class="pub-card" data-topic="transcriptomics">
+            <div class="pub-main">
+              <div class="pub-meta">
+                <span class="topic-badge" style="--badge: #7C3AED;">Transcriptomics</span>
+                <span class="pub-year">2026 • IOVS / ARVO Annual Meeting Abstract</span>
+              </div>
+              <h3>Transcriptomic Changes in the Non-Human Primate Optic Nerve Head and Peripapillary Region in Early Experimental Glaucoma</h3>
+              <p class="pub-authors">V. Salama, J. O'Brien, P. Gunaratne, Anish Kharal, Zhihui She, L. Della Santina, et al.</p>
+              <p class="pub-takeaway">
+                <strong>Focus:</strong> Single-nuclei RNA sequencing profiling gene-expression shifts across RGCs, astrocytes, microglia, oligodendrocytes, and fibroblasts.
+              </p>
+            </div>
+            <div class="pub-actions">
+              <button type="button" class="btn-mini copy-cite" data-cite="Salama, V., O'Brien, J., Gunaratne, P., Kharal, A., She, Z., Della Santina, L., et al. (2026). Transcriptomic Changes in the Non-Human Primate Optic Nerve Head and Peripapillary Region in Early Experimental Glaucoma. IOVS.">Copy Citation</button>
+            </div>
+          </article>
+
+          <article class="pub-card" data-topic="rnfl">
+            <div class="pub-main">
+              <div class="pub-meta">
+                <span class="topic-badge" style="--badge: #06B6D4;">RNFL &amp; Axons</span>
+                <span class="pub-year">2025 • IOVS / ARVO Annual Meeting Abstract</span>
+              </div>
+              <h3>Non-ganglion Cells Distribution in the circumpapillary NFL in Experimental Glaucoma</h3>
+              <p class="pub-authors">Anish Kharal, Nimesh Bhikhu Patel</p>
+              <p class="pub-takeaway">
+                <strong>Focus:</strong> Analyzes regional distributions of non-ganglion cellular populations within the circumpapillary retinal nerve fiber layer.
+              </p>
+            </div>
+            <div class="pub-actions">
+              <button type="button" class="btn-mini copy-cite" data-cite="Kharal, A., &amp; Patel, N. B. (2025). Non-ganglion Cells Distribution in the circumpapillary NFL in Experimental Glaucoma. IOVS.">Copy Citation</button>
+            </div>
+          </article>
+
+          <article class="pub-card" data-topic="transcriptomics">
+            <div class="pub-main">
+              <div class="pub-meta">
+                <span class="topic-badge" style="--badge: #7C3AED;">Transcriptomics</span>
+                <span class="pub-year">2025 • IOVS / ARVO Annual Meeting Abstract</span>
+              </div>
+              <h3>Cell atlas of the non-human primate optic nerve head and peripapillary region reveals transcriptomic diversity</h3>
+              <p class="pub-authors">Anish Kharal &amp; Co-investigators (University of Houston)</p>
+              <p class="pub-takeaway">
+                <strong>Focus:</strong> Establishes a high-resolution cellular transcriptomic atlas of the primate optic nerve head and surrounding peripapillary tissue.
+              </p>
+            </div>
+            <div class="pub-actions">
+              <button type="button" class="btn-mini copy-cite" data-cite="Kharal, A., et al. (2025). Cell atlas of the non-human primate optic nerve head and peripapillary region reveals transcriptomic diversity. IOVS.">Copy Citation</button>
+            </div>
+          </article>
+
+          <article class="pub-card" data-topic="vascular">
+            <div class="pub-main">
+              <div class="pub-meta">
+                <span class="topic-badge" style="--badge: #F43F5E;">Vascular &amp; IOP</span>
+                <span class="pub-year">2024 • IOVS / ARVO Annual Meeting Abstract</span>
+              </div>
+              <h3>Optic Nerve Head Blood Flow Response to IOP Challenge in Early Experimental Glaucoma</h3>
+              <p class="pub-authors">Anish Kharal, Nimesh Patel</p>
+              <p class="pub-takeaway">
+                <strong>Focus:</strong> Uses laser speckle flowgraphy (LSFG) to measure optic nerve head hemodynamic responses during controlled intraocular pressure challenges.
+              </p>
+            </div>
+            <div class="pub-actions">
+              <button type="button" class="btn-mini copy-cite" data-cite="Kharal, A., &amp; Patel, N. (2024). Optic Nerve Head Blood Flow Response to IOP Challenge in Early Experimental Glaucoma. IOVS.">Copy Citation</button>
+            </div>
+          </article>
+
+          <article class="pub-card" data-topic="rnfl">
+            <div class="pub-main">
+              <div class="pub-meta">
+                <span class="topic-badge" style="--badge: #06B6D4;">RNFL &amp; Axons</span>
+                <span class="pub-year">2023 • IOVS / ARVO Annual Meeting Abstract</span>
+              </div>
+              <h3>Axonal and Non-axonal Contributions to Circumpapillary Retinal Nerve Fiber Layer in Experimental Glaucoma</h3>
+              <p class="pub-authors">Anish Kharal, Nimesh Bhikhu Patel</p>
+              <p class="pub-takeaway">
+                <strong>Focus:</strong> Dissects tissue-layer alterations and cellular density shifts in experimental glaucoma models compared with healthy control eyes.
+              </p>
+            </div>
+            <div class="pub-actions">
+              <button type="button" class="btn-mini copy-cite" data-cite="Kharal, A., &amp; Patel, N. B. (2023). Axonal and Non-axonal Contributions to Circumpapillary Retinal Nerve Fiber Layer in Experimental Glaucoma. IOVS.">Copy Citation</button>
+            </div>
+          </article>
+
+          <article class="pub-card" data-topic="clinical">
+            <div class="pub-main">
+              <div class="pub-meta">
+                <span class="topic-badge" style="--badge: #F59E0B;">Choroid &amp; VEP</span>
+                <span class="pub-year">2020 • Documenta Ophthalmologica</span>
+              </div>
+              <h3>Flash VEP in clinically stable pre-term and full-term infants</h3>
+              <p class="pub-authors">Anish Kharal, Safal Khanal, Jyoti B. Shrestha, Gaurish Shrestha, Nabin Paudel</p>
+              <p class="pub-takeaway">
+                <strong>Focus:</strong> Found delayed P2 peak times and reduced P2 amplitudes at 6 months corrected age in clinically stable pre-term infants compared with full-term infants.
+              </p>
+            </div>
+            <div class="pub-actions">
+              <button type="button" class="btn-mini copy-cite" data-cite="Kharal, A., Khanal, S., Shrestha, J. B., Shrestha, G., &amp; Paudel, N. (2020). Flash VEP in clinically stable pre-term and full-term infants. Documenta Ophthalmologica.">Copy Citation</button>
+            </div>
+          </article>
+
+          <article class="pub-card" data-topic="clinical">
+            <div class="pub-main">
+              <div class="pub-meta">
+                <span class="topic-badge" style="--badge: #F59E0B;">Choroid &amp; VEP</span>
+                <span class="pub-year">2019 • Clinical Optometry</span>
+              </div>
+              <h3>Sub-foveal choroidal thickness in healthy Nepalese population</h3>
+              <p class="pub-authors">Parash Gyawali, Ranju Kharel Sitaula, Anish Kharal, Asmita Bhusal, Manisha Paudel, Sagun Narayan Joshi</p>
+              <p class="pub-takeaway">
+                <strong>Focus:</strong> Established SD-OCT baseline sub-foveal choroidal thickness (310.31 ± 75.70 µm) and observed an age-related thinning of ~3.50 µm/year.
+              </p>
+            </div>
+            <div class="pub-actions">
+              <button type="button" class="btn-mini copy-cite" data-cite="Gyawali, P., Sitaula, R. K., Kharal, A., Bhusal, A., Paudel, M., &amp; Joshi, S. N. (2019). Sub-foveal choroidal thickness in healthy Nepalese population. Clinical Optometry.">Copy Citation</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- SECTION 4: BIOGRAPHY & INSTRUMENTATION                  -->
+    <!-- ======================================================= -->
+    <section id="about" class="section-block section-tinted">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="iris-portrait-frame">
+            <svg viewBox="0 0 280 280" width="240" height="240" aria-label="Spectral Eye Emblem for Anish Kharal">
+              <defs>
+                <radialGradient id="emblemIris" cx="50%" cy="50%" r="50%">
+                  <stop offset="18%" stop-color="#06B6D4"/>
+                  <stop offset="48%" stop-color="#7C3AED"/>
+                  <stop offset="76%" stop-color="#F43F5E"/>
+                  <stop offset="100%" stop-color="#F59E0B"/>
+                </radialGradient>
+              </defs>
+              <circle cx="140" cy="140" r="126" fill="none" stroke="url(#emblemIris)" stroke-width="2" stroke-dasharray="6 6" opacity="0.55"/>
+              <circle cx="140" cy="140" r="102" fill="url(#emblemIris)" opacity="0.22"/>
+              <circle cx="140" cy="140" r="78" fill="url(#emblemIris)" opacity="0.88"/>
+              <circle cx="140" cy="140" r="32" fill="#0B101B"/>
+              <circle cx="158" cy="120" r="10" fill="#FFFFFF" opacity="0.92"/>
+              <circle cx="122" cy="158" r="4" fill="#FFFFFF" opacity="0.5"/>
+              <text x="140" y="254" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace" letter-spacing="1.5" opacity="0.75">ANISH KHARAL • B.OPTOM, PH.D.</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <span class="section-kicker" style="color: var(--emerald);">04 / Biography &amp; Methods</span>
+          <h2 class="section-title">Connecting Clinical Optometry with Optic Nerve Discovery</h2>
+          <p>
+            Trained in optometry (<strong>B. Optom.</strong>) and visual neuroscience (<strong>Ph.D.</strong>) with affiliation at the <strong>University of Houston</strong>, Anish Kharal studies how structural imaging, vascular hemodynamics, and single-nuclei cellular biology converge in glaucoma and retinal health.
+          </p>
+
+          <div class="instruments-grid">
+            <div class="inst-pill">Spectral-Domain OCT</div>
+            <div class="inst-pill">Laser Speckle Flowgraphy (LSFG)</div>
+            <div class="inst-pill">Quantitative Histology</div>
+            <div class="inst-pill">Single-Nuclei RNA-seq</div>
+            <div class="inst-pill">Flash VEP Electrophysiology</div>
+          </div>
+
+          <div class="about-links-row">
+            <a href="https://scholar.google.com/citations?user=6iDSWIkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              Google Scholar Citations ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- SECTION 5: SEGMENTED COLLABORATION INTAKE               -->
+    <!-- ======================================================= -->
+    <section id="collaborate" class="section-block">
+      <div class="container">
+        <div class="collab-card">
+          <div class="collab-info">
+            <span class="section-kicker" style="color: var(--cyan);">05 / Connect &amp; Collaborate</span>
+            <h2 class="section-title">Collaborate With Dr. Anish Kharal</h2>
+            <p class="section-lead">
+              Reach out for vision science collaborations, ocular imaging inquiries, conference presentations, or academic correspondence.
+            </p>
+            <div class="inquiry-tracks" role="group" aria-label="Inquiry Track">
+              <button type="button" class="track-btn active" data-track="Research Collaboration">Research Collaboration</button>
+              <button type="button" class="track-btn" data-track="Ocular Imaging &amp; Glaucoma">Ocular Imaging &amp; Glaucoma</button>
+              <button type="button" class="track-btn" data-track="Speaking &amp; ARVO/Conference">Speaking &amp; Conference</button>
+              <button type="button" class="track-btn" data-track="Academic Mentorship">Academic Mentorship</button>
+            </div>
+          </div>
+
+          <form class="collab-form" id="collabForm">
+            <div class="form-row">
+              <label for="senderName">Your Name</label>
+              <input id="senderName" type="text" placeholder="Dr. / Colleague Name" required />
+            </div>
+            <div class="form-row">
+              <label for="senderEmail">Email Address</label>
+              <input id="senderEmail" type="email" placeholder="you@institution.edu" required />
+            </div>
+            <div class="form-row">
+              <label for="inquiryTopic">Selected Track</label>
+              <input id="inquiryTopic" type="text" value="Research Collaboration" readonly />
+            </div>
+            <div class="form-row">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" rows="3" placeholder="Share your study idea, imaging question, or conference invitation..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-prism btn-full">Send Research Inquiry</button>
+            <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Anish Kharal, B. Optom., Ph.D.</strong> — Visual Neuroscience, Ocular Imaging &amp; Glaucoma
+      </div>
+      <div class="footer-note">
+        <a href="https://scholar.google.com/citations?user=6iDSWIkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
