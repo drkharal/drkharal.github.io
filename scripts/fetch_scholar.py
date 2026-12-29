@@ -15,7 +15,9 @@ from pathlib import Path
 
 SCHOLAR_USER = "6iDSWIkAAAAJ"
 SCHOLAR_URL = f"https://scholar.google.com/citations?user={SCHOLAR_USER}&hl=en&pagesize=100"
-OUT_PATH = Path(__file__).resolve().parent.parent / "data" / "publications.json"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+OUT_PATH = REPO_ROOT / "data" / "publications.json"
+JEKYLL_DATA_PATH = REPO_ROOT / "_data" / "publications.json"
 
 
 def strip_tags(text: str) -> str:
@@ -141,9 +143,11 @@ def main() -> int:
             return 0
         return 1
 
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"[ok] Wrote {payload['count']} publications to {OUT_PATH}")
+    serialized = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+    for target in (OUT_PATH, JEKYLL_DATA_PATH):
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(serialized, encoding="utf-8")
+    print(f"[ok] Wrote {payload['count']} publications to {OUT_PATH} and {JEKYLL_DATA_PATH}")
     return 0
 
 

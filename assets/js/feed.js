@@ -263,16 +263,38 @@
     });
   }
 
-  // Scroll spectrum bar support on publications.html as well
+  // Material 3 Top App Bar scroll elevation & linear progress indicator
   const scrollSpectrum = document.getElementById("scrollSpectrum");
-  if (scrollSpectrum) {
-    window.addEventListener("scroll", () => {
+  const siteHeader = document.querySelector(".site-header");
+  function updateScrollChrome() {
+    if (scrollSpectrum) {
       const doc = document.documentElement;
       const maxScroll = doc.scrollHeight - doc.clientHeight;
       const pct = maxScroll > 0 ? (doc.scrollTop / maxScroll) * 100 : 0;
       scrollSpectrum.style.width = `${pct.toFixed(1)}%`;
-    }, { passive: true });
+    }
+    if (siteHeader) {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 8);
+    }
   }
+  window.addEventListener("scroll", updateScrollChrome, { passive: true });
+  updateScrollChrome();
+
+  // Material 3 Ripple effect on interactive controls
+  document.addEventListener("pointerdown", (e) => {
+    const target = e.target.closest(".btn, .btn-mini, .filter-pill, .lab-tab, .eye-mode-btn, .aud-btn, .cone-btn, .fact-next-btn, .blink-pill, .contact-card");
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const ripple = document.createElement("span");
+    ripple.className = "md-ripple";
+    ripple.style.width = `${size}px`;
+    ripple.style.height = `${size}px`;
+    ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+    ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+    target.appendChild(ripple);
+    ripple.addEventListener("animationend", () => ripple.remove());
+  });
 
   // Register PWA Service Worker (enables install & offline /offline.html eye test)
   if ("serviceWorker" in navigator) {

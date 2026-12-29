@@ -1,0 +1,45 @@
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="{% if page.page_id == 'home' %}#top{% else %}{{ '/' | relative_url }}{% endif %}" class="brand" aria-label="{{ site.author.name }} Home">
+      <span class="brand-eye" aria-hidden="true">
+        <svg viewBox="0 0 112 84" width="48" height="36">
+          <!-- Left lid (stationary anchor on the left) -->
+          <path class="ak-lid-left" d="M36 8 C13 23 12 54 25 71 C18 54 20 29 36 15 Z" fill="#003893" />
+          <!-- Iris & pupil (tucks right-to-left behind closing right lid) -->
+          <g class="ak-iris">
+            <circle cx="36" cy="42" r="10.5" fill="none" stroke="#003893" stroke-width="2.8" />
+            <circle cx="36" cy="42" r="4.6" fill="#020C22" />
+            <circle cx="38.6" cy="39.4" r="1.6" fill="#FFFFFF" />
+          </g>
+          <!-- Right lid (sweeps right-to-left to meet left lid on hover) -->
+          <path class="ak-lid-right" d="M36 8 C59 23 60 54 47 71 C54 54 52 29 36 15 Z" fill="#DC143C" />
+          <!-- K Lashes (glide leftward staying attached to the closing right lid) -->
+          <g class="ak-lashes">
+            <path d="M54 39 C69 32 82 22 96 11 C85 27 72 37 56 42 Z" fill="#DC143C" />
+            <path d="M54 44 C69 51 82 60 96 71 C80 63 67 56 54 48 Z" fill="#003893" />
+          </g>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>{{ site.author.name }} <span class="cred-inline">{{ site.author.credentials }}</span></strong>
+        <small>{{ page.nav_subtitle | default: site.subtitle }}</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="{% if page.page_id == 'home' %}#pillars{% else %}{{ '/#pillars' | relative_url }}{% endif %}">Research</a>
+      <a href="{% if page.page_id == 'home' %}#vision-lab{% else %}{{ '/#vision-lab' | relative_url }}{% endif %}">Eye Lab</a>
+      <a href="{{ '/publications.html' | relative_url }}"{% if page.page_id == 'publications' %} aria-current="page"{% endif %}>All Publications</a>
+      <a href="{{ '/offline.html' | relative_url }}"{% if page.page_id == 'offline' %} aria-current="page"{% endif %}>Vision Test</a>
+      <a href="{% if page.page_id == 'home' %}#about{% else %}{{ '/#about' | relative_url }}{% endif %}">Biography</a>
+    </nav>
+
+    <div class="nav-actions">
+      {% if page.page_id == 'home' %}
+        <a href="#collaborate" class="btn btn-prism">Connect</a>
+      {% else %}
+        <a href="{{ '/' | relative_url }}" class="btn btn-outline">← Home</a>
+      {% endif %}
+    </div>
+  </div>
+</header>

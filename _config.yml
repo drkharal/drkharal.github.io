@@ -1,0 +1,32 @@
+title: "Anish Kharal, B. Optom., Ph.D."
+subtitle: "Visual Neuroscience • Ocular Imaging • Glaucoma"
+description: >-
+  Research portfolio of Anish Kharal, B. Optom., Ph.D. (University of Houston) —
+  Visual Neuroscience, Ocular Imaging, Retinal Nerve Fiber Layer, and Glaucoma Research.
+url: "https://drkharal.github.io"
+baseurl: ""
+
+author:
+  name: "Anish Kharal"
+  credentials: "B. Optom., Ph.D."
+  institution: "University of Houston"
+  scholar_user: "6iDSWIkAAAAJ"
+  scholar_url: "https://scholar.google.com/citations?user=6iDSWIkAAAAJ&hl=en"
+
+asset_version: "20261229f"
+
+markdown: kramdown
+permalink: pretty
+
+# GitHub Pages compatible plugins
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - scripts/
+  - vendor/
+  - .github/
+  - "**/__pycache__"

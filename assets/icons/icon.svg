@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AK App Icon — Anish Kharal">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#003893"/>
+      <stop offset="100%" stop-color="#020C22"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g transform="translate(52, 92) scale(3.85)">
+    <path d="M36 8 C13 23 12 54 25 71 C18 54 20 29 36 15 Z" fill="#8FB0FF"/>
+    <path d="M36 8 C59 23 60 54 47 71 C54 54 52 29 36 15 Z" fill="#FF4A68"/>
+    <circle cx="36" cy="42" r="10.5" fill="none" stroke="#FFFFFF" stroke-width="2.8"/>
+    <circle cx="36" cy="42" r="4.6" fill="#FFFFFF"/>
+    <path d="M54 39 C69 32 82 22 96 11 C85 27 72 37 56 42 Z" fill="#FF4A68"/>
+    <path d="M54 44 C69 51 82 60 96 71 C80 63 67 56 54 48 Z" fill="#8FB0FF"/>
+  </g>
+</svg>

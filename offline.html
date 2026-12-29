@@ -1,181 +1,142 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Offline Interactive Eye Vision Test — Anish Kharal, B. Optom., Ph.D.</title>
-  <meta name="description" content="Interactive offline eye vision self-screening tools: Tumbling-E acuity test, Amsler macular grid, and 3-plate color vision quiz." />
-  <meta name="theme-color" content="#003893" />
-  <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-  <link rel="stylesheet" href="/styles.css?v=20261204d" />
-  <style>
-    .offline-banner {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      border: 1px solid rgba(220, 20, 60, 0.35);
-      background: rgba(220, 20, 60, 0.1);
-      color: #DC143C;
-      margin-bottom: 0.9rem;
-    }
-    .offline-banner.is-online {
-      border-color: rgba(0, 56, 147, 0.3);
-      background: rgba(0, 56, 147, 0.08);
-      color: #003893;
-    }
-    .test-stage-box {
-      border-radius: 1rem;
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      padding: 1.5rem;
-      min-height: 290px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      text-align: center;
-    }
-    .tumbling-e-stage {
-      min-height: 165px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .tumbling-e {
-      font-family: var(--font-mono);
-      font-weight: 900;
-      line-height: 1;
-      color: #0B152C;
-      user-select: none;
-      transition: transform 0.18s ease, font-size 0.2s ease;
-    }
-    .dir-pad {
-      display: grid;
-      grid-template-columns: repeat(3, 56px);
-      gap: 0.45rem;
-      justify-content: center;
-    }
-    .dir-btn {
-      height: 44px;
-      border-radius: 0.65rem;
-      border: 1px solid var(--border);
-      background: var(--surface-solid);
-      color: var(--text);
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .dir-btn:hover {
-      border-color: #DC143C;
-      color: #DC143C;
-    }
-    .amsler-grid {
-      display: grid;
-      grid-template-columns: repeat(15, 16px);
-      grid-template-rows: repeat(15, 16px);
-      border: 2px solid #0B152C;
-      background: #FFFFFF;
-      position: relative;
-      user-select: none;
-    }
-    .amsler-cell {
-      border-right: 1px solid rgba(11, 21, 44, 0.32);
-      border-bottom: 1px solid rgba(11, 21, 44, 0.32);
-      cursor: pointer;
-    }
-    .amsler-cell.marked {
-      background: rgba(220, 20, 60, 0.42);
-    }
-    .amsler-dot {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #DC143C;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-    }
-    .quiz-choices {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.6rem;
-    }
-    .quiz-btn {
-      padding: 0.7rem 0.9rem;
-      border-radius: 0.75rem;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .quiz-btn:hover {
-      border-color: #DC143C;
-    }
-    .disclaimer-box {
-      margin-top: 1.5rem;
-      padding: 1rem 1.25rem;
-      border-radius: 1rem;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-  </style>
-</head>
-<body>
-  <div class="scroll-spectrum" id="scrollSpectrum" aria-hidden="true"></div>
+---
+layout: default
+page_id: offline
+permalink: /offline.html
+title: "Offline Interactive Eye Vision Test"
+nav_subtitle: "Offline Interactive Eye Vision Test"
+description: "Interactive offline eye vision self-screening tools: Tumbling-E acuity test, Amsler macular grid, and 3-plate color vision quiz."
+---
 
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a href="/" class="brand" aria-label="Anish Kharal Home">
-        <span class="brand-eye" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="38" height="38">
-            <defs>
-              <linearGradient id="irisGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#DC143C" />
-                <stop offset="50%" stop-color="#FFFFFF" />
-                <stop offset="100%" stop-color="#003893" />
-              </linearGradient>
-            </defs>
-            <path d="M4 20C8.5 11.5 14 8 20 8C26 8 31.5 11.5 36 20C31.5 28.5 26 32 20 32C14 32 8.5 28.5 4 20Z" fill="none" stroke="url(#irisGrad)" stroke-width="2.4" />
-            <circle cx="20" cy="20" r="7.2" fill="url(#irisGrad)" opacity="0.92" />
-            <circle cx="20" cy="20" r="3.2" fill="#01091C" />
-            <circle cx="22.2" cy="17.8" r="1.2" fill="#FFFFFF" />
-          </svg>
-        </span>
-        <span class="brand-text">
-          <strong>Anish Kharal <span class="cred-inline">B. Optom., Ph.D.</span></strong>
-          <small>Offline Interactive Eye Vision Test</small>
-        </span>
-      </a>
+<style>
+  .offline-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 32px;
+    padding: 0 0.9rem;
+    border-radius: var(--md-sys-shape-sm);
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: var(--md-sys-color-tertiary-container);
+    color: var(--md-sys-color-on-tertiary-container);
+    margin-bottom: 1rem;
+  }
+  .offline-banner.is-online {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+  .test-stage-box {
+    border-radius: var(--md-sys-shape-lg);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-surface-container-lowest);
+    padding: 1.5rem;
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    text-align: center;
+  }
+  .tumbling-e-stage {
+    min-height: 165px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tumbling-e {
+    font-family: var(--font-mono);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--md-sys-color-on-surface);
+    user-select: none;
+    transition: transform 0.18s var(--md-sys-motion-standard), font-size 0.2s ease;
+  }
+  .dir-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 56px);
+    gap: 0.5rem;
+    justify-content: center;
+  }
+  .dir-btn {
+    height: 44px;
+    border-radius: var(--md-sys-shape-md);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+  }
+  .dir-btn:hover {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    box-shadow: var(--md-sys-elevation-1);
+  }
+  .amsler-grid {
+    display: grid;
+    grid-template-columns: repeat(15, 16px);
+    grid-template-rows: repeat(15, 16px);
+    border: 2px solid var(--md-sys-color-on-surface);
+    background: #FFFFFF;
+    position: relative;
+    user-select: none;
+  }
+  .amsler-cell {
+    border-right: 1px solid rgba(26, 27, 32, 0.3);
+    border-bottom: 1px solid rgba(26, 27, 32, 0.3);
+    cursor: pointer;
+  }
+  .amsler-cell.marked {
+    background: rgba(220, 20, 60, 0.38);
+  }
+  .amsler-dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--md-sys-color-tertiary);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .quiz-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .quiz-btn {
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: var(--md-sys-shape-full);
+    border: 1px solid var(--md-sys-color-outline);
+    background: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .quiz-btn:hover {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    border-color: var(--md-sys-color-primary);
+  }
+  .disclaimer-box {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--md-sys-shape-md);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-surface-container-low);
+    font-size: 0.85rem;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+</style>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="/">Home</a>
-        <a href="/publications.html">All Publications</a>
-        <a href="/offline.html" aria-current="page">Vision Test</a>
-      </nav>
-
-      <div class="nav-actions">
-        <a href="/" class="btn btn-outline">← Home</a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="page-hero">
+<section class="page-hero">
       <div class="hero-aurora" aria-hidden="true"></div>
       <div class="container">
         <div class="offline-banner" id="netStatusBadge">Offline Mode • Interactive Eye Test Ready</div>
@@ -307,16 +268,6 @@
         </div>
       </div>
     </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div><strong>Anish Kharal, B. Optom., Ph.D.</strong> — Offline Vision Test PWA</div>
-      <div class="footer-note">
-        <a href="/">Home</a> • <a href="/publications.html">All Publications</a>
-      </div>
-    </div>
-  </footer>
 
   <script>
     (function () {
@@ -559,5 +510,3 @@
       renderQuizPlate();
     })();
   </script>
-</body>
-</html>

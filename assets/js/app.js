@@ -301,11 +301,11 @@
     ctx.fillStyle = "#9DB8F5";
     ctx.fill();
 
-    ctx.fillStyle = "rgba(226, 232, 240, 0.78)";
+    ctx.fillStyle = "rgba(226, 232, 240, 0.85)";
     ctx.font = "12px monospace";
     ctx.fillText("Cornea", corneaX - 44, cy - 66);
     ctx.fillText("Lens", lensX - 14, cy - 52);
-    ctx.fillText("Retina / ONH", globeX + 34, cy - 110);
+    ctx.fillText("Retina / ONH", globeX + 68, cy - 128);
   }
 
   function drawOnhRnflOct(ctx, w, h) {

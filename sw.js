@@ -4,7 +4,7 @@
    - Serves /offline.html automatically when navigating while offline
    ========================================================================== */
 
-const CACHE_NAME = "drkharal-pwa-v1";
+const CACHE_NAME = "drkharal-pwa-v7";
 const OFFLINE_URL = "/offline.html";
 
 const PRECACHE_ASSETS = [
@@ -12,15 +12,15 @@ const PRECACHE_ASSETS = [
   "/index.html",
   "/publications.html",
   "/offline.html",
-  "/styles.css?v=20261204d",
-  "/styles.css",
-  "/feed.js?v=20261204d",
-  "/app.js?v=20261204d",
+  "/assets/css/styles.css?v=20261229f",
+  "/assets/css/styles.css",
+  "/assets/js/feed.js?v=20261229f",
+  "/assets/js/app.js?v=20261229f",
   "/data/publications.json",
   "/manifest.webmanifest",
-  "/icons/icon.svg",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png"
+  "/assets/icons/icon.svg",
+  "/assets/icons/icon-192.png",
+  "/assets/icons/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
